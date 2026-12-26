@@ -1,0 +1,22 @@
+/* Colours come from contract/design.json; contract.test.mjs compares them. Only
+   plates are saturated, so a colour on screen always means kilograms. */
+:root {
+  --ground: #16181b;
+  --raised: #1f2226;
+  --current: #2a2e34;
+  --line: #3a3f46;
+  --steel: #8d9094;
+  --muted: #b0b1ad;
+  --chalk: #f1efe8;
+  --ink: #16181b;
+
+  --radius: 8px;
+  --gutter: 20px;
+  --tap: 48px;
+  --nav: 68px;
+  --rail: 236px;
+  --quick: 140ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  color-scheme: dark;
+}

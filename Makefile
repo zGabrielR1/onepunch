@@ -1,31 +1,32 @@
 GO ?= go
 NPM ?= npm
-.PHONY: deps web api run dev test check-light android
+.PHONY: help deps build run dev light check android
 
-check-light:
-	node --max-old-space-size=128 scripts/check-light.mjs
+help:
+	@echo 'make deps     install what the web app needs'
+	@echo 'make run      build the web app and start the server on http://127.0.0.1:8097'
+	@echo 'make dev      web app with live reload, next to a running server'
+	@echo 'make light    quick checks, no packages needed'
+	@echo 'make check    every check under the memory cap, needs root'
+	@echo 'make android  debug APK'
 
 deps:
 	$(NPM) ci --prefix web
 
-web:
+build:
 	$(NPM) run build --prefix web
 
-api:
-	mkdir -p build
-	cd server && $(GO) build -buildvcs=false -o ../build/onepunch-api .
-
-run: web api
-	cd server && ../build/onepunch-api
+run: build
+	cd server && $(GO) run .
 
 dev:
 	$(NPM) run dev --prefix web
 
-test:
-	$(NPM) test --prefix web
-	cd server && $(GO) test -race ./...
+light:
+	node --max-old-space-size=128 scripts/check-light.mjs
+
+check:
+	bash scripts/check.sh
 
 android:
-	cd android && ./gradlew :app:assembleDebug :app:testDebugUnitTest
-	mkdir -p build
-	cp android/app/build/outputs/apk/debug/app-debug.apk build/onepunch-debug.apk
+	cd android && ./gradlew :app:assembleDebug

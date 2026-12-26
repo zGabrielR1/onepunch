@@ -83,7 +83,7 @@ def main():
         'android_device_ui': 'pending; exact-artifact device QA required before stable promotion',
         'apk_signing': signing,
         'assets': {asset.name: sha256(asset) for asset in assets},
-        'build_location': 'GitHub-hosted Ubuntu runner; no local native compilation',
+        'build_location': 'GitHub-hosted Ubuntu runner',
     }
     (output / 'verification.json').write_text(json.dumps(manifest, indent=2) + '\n')
 

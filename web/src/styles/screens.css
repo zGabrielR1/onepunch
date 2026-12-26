@@ -1,0 +1,707 @@
+/* ---- The bar */
+.barbell {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  overflow: visible;
+}
+.shaft {
+  fill: none;
+  stroke: var(--steel);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.sleeve {
+  fill: var(--steel);
+}
+.collar {
+  fill: var(--muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plate {
+    animation: slide 190ms var(--ease) backwards;
+  }
+  @keyframes slide {
+    from {
+      transform: translateX(34px);
+      opacity: 0;
+    }
+  }
+}
+
+/* ---- Today */
+.next h2 {
+  margin: 2px 0;
+  font-size: 2.25rem;
+  font-weight: 750;
+  font-stretch: 80%;
+  line-height: 1.05;
+}
+.next > .button {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 18px;
+  font-size: 1.0625rem;
+}
+.lift {
+  margin-top: 18px;
+}
+.lift figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  margin-top: 12px;
+}
+.lift figcaption span {
+  color: var(--muted);
+}
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  justify-items: center;
+}
+.week li {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  color: var(--muted);
+}
+/* A trained day is a plate seen from the front. */
+.day {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--muted);
+}
+[data-trained] > .day,
+.day[data-trained] {
+  border: 4px solid var(--chalk);
+  color: var(--chalk);
+  font-weight: 700;
+}
+[aria-current="date"] > .day {
+  background: var(--current);
+  color: var(--chalk);
+}
+.muscles li {
+  display: grid;
+  grid-template-columns: 7.2rem 1fr auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+}
+.blocks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.blocks i {
+  width: 8px;
+  height: 14px;
+  border-radius: 1.5px;
+  background: var(--chalk);
+}
+.welcome .barbell {
+  margin-top: 36px;
+}
+.splits {
+  margin-top: 20px;
+}
+.splits li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.splits p {
+  margin-top: 4px;
+}
+.splits .button {
+  flex: none;
+}
+
+/* ---- Workout */
+.workout .header h1 {
+  overflow: hidden;
+  font-size: 1.5rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workout-list {
+  display: none;
+}
+.strip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: -8px;
+}
+.strip ol {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+.strip li {
+  flex: 1;
+  min-width: 0;
+}
+.strip li button {
+  display: grid;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.strip li button > span {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+.strip li button[aria-current] > span {
+  height: 12px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px var(--steel);
+}
+.strip li button > span > span {
+  display: block;
+  height: 100%;
+  background: var(--chalk);
+  transform-origin: left;
+}
+.strip .icon-button {
+  margin-right: -13px;
+}
+.current-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.current-title .icon-button {
+  margin: -8px -13px 0 0;
+}
+.current-title h2 {
+  font-size: 1.75rem;
+  font-weight: 750;
+  font-stretch: 84%;
+  line-height: 1.1;
+}
+.current-title p {
+  margin-top: 4px;
+  color: var(--muted);
+}
+.note {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--raised);
+  text-align: left;
+}
+.current .barbell {
+  margin: 14px 0 0;
+}
+.load-text {
+  min-height: 1.45em;
+  margin: 8px 0 12px;
+  color: var(--muted);
+}
+.steppers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.stepper {
+  display: grid;
+  min-width: 0;
+}
+.stepper + .stepper {
+  border-left: 1px solid var(--line);
+}
+.stepper .figure {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 4px 0;
+  border: 0;
+  background: none;
+  font-size: clamp(3.5rem, 18vw, 4.75rem);
+  font-weight: 700;
+  font-stretch: 70%;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: center;
+}
+.stepper .figure.long {
+  font-size: clamp(2.5rem, 13vw, 3.4rem);
+  line-height: 1.4;
+}
+.stepper .figure:focus-visible {
+  outline: none;
+  background: var(--current);
+}
+.stepper .unit {
+  padding-bottom: 8px;
+  color: var(--muted);
+  text-align: center;
+}
+.stepper .figure:focus-visible + .unit {
+  background: var(--current);
+}
+.steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--line);
+}
+.step {
+  display: grid;
+  place-items: center;
+  min-height: 54px;
+  border: 0;
+  background: var(--raised);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.step + .step {
+  border-left: 1px solid var(--line);
+}
+.step:active {
+  background: var(--current);
+}
+.step:focus-visible {
+  outline-offset: -4px;
+}
+.current > .problem {
+  margin-top: 12px;
+}
+.current > .button.primary {
+  width: 100%;
+  min-height: 58px;
+  margin-top: 14px;
+  font-size: 1.125rem;
+}
+.finished {
+  margin-top: 18px;
+  font-weight: 600;
+}
+.sets {
+  margin-top: 22px;
+}
+.sets > li {
+  border-top: 1px solid var(--line);
+}
+.sets > li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.sets > li[data-selected] {
+  box-shadow: -12px 0 var(--current), 12px 0 var(--current);
+  background: var(--current);
+}
+.set {
+  display: flex;
+}
+.set-pick {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1.6rem 1fr auto;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 54px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.set-label,
+.set-before {
+  color: var(--muted);
+}
+.set-before {
+  font-size: 0.9375rem;
+}
+.set-value {
+  color: var(--muted);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+[data-done] .set-value,
+[data-selected] .set-value {
+  color: var(--chalk);
+}
+.check {
+  display: grid;
+  place-items: center end;
+  flex: none;
+  width: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.sets .record {
+  padding: 0 0 12px 1.95rem;
+}
+.set-actions {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 0 6px 1.3rem;
+}
+.add-sets {
+  display: flex;
+  gap: 8px;
+  margin: 6px 0 10px -10px;
+}
+.rest {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 14px calc(10px + env(safe-area-inset-bottom)) var(--gutter);
+  background: var(--chalk);
+  color: var(--ink);
+  overflow: hidden;
+}
+.rest :focus-visible {
+  outline-color: var(--ink);
+}
+.rest-time {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.1;
+}
+.rest-time span {
+  font-size: 0.9375rem;
+}
+.rest-time strong {
+  display: block;
+  font-size: 2.125rem;
+  font-weight: 750;
+  font-stretch: 76%;
+}
+.rest button {
+  min-width: 54px;
+  height: var(--tap);
+  padding: 0 10px;
+  border: 1px solid rgb(22 24 27 / 0.4);
+  border-radius: var(--radius);
+  background: none;
+  font-weight: 650;
+}
+.rest button:disabled {
+  opacity: 0.4;
+}
+.rest-left {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: var(--steel);
+  transform-origin: left;
+}
+.workout-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 62px;
+  padding: 8px 14px 8px var(--gutter);
+  background: var(--chalk);
+  color: var(--ink);
+  text-decoration: none;
+}
+.workout-bar:focus-visible {
+  outline-color: var(--ink);
+  outline-offset: -4px;
+}
+.workout-bar strong,
+.workout-bar small {
+  display: block;
+}
+.workout-bar > span:first-child {
+  min-width: 0;
+}
+.workout-bar-action {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  font-weight: 650;
+}
+
+/* ---- Routine editor */
+.spec {
+  display: flex;
+  align-items: center;
+}
+.spec .row {
+  flex: 1;
+}
+.spec .icon-button:last-child {
+  margin-right: -13px;
+}
+.spec-fields {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 10px;
+  padding-bottom: 14px;
+}
+.spec-fields .field {
+  margin-top: 8px;
+}
+.spec-fields .field:nth-child(4),
+.spec-fields .wide {
+  grid-column: 1 / -1;
+}
+.spec-fields .field label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.spec-fields .problem {
+  margin-top: 12px;
+}
+.spec-fields .actions {
+  margin: 6px 0 0 -10px;
+}
+.editor + .button {
+  margin-top: 16px;
+}
+
+/* ---- History */
+.calendar {
+  margin: 18px 0 14px;
+}
+.calendar-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+}
+.calendar-title h2 {
+  flex: 1;
+}
+.calendar-title .icon-button:last-child {
+  margin-right: -13px;
+}
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  justify-items: center;
+  align-items: center;
+  row-gap: 4px;
+  color: var(--muted);
+}
+.calendar-grid .day {
+  padding: 0;
+}
+button.day {
+  background: none;
+}
+button.day[aria-pressed="true"] {
+  background: var(--chalk);
+  color: var(--ink);
+}
+
+/* ---- Exercises */
+.best li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.best a {
+  margin: -10px 0;
+  padding: 10px 0;
+  color: var(--muted);
+}
+.chart {
+  margin-top: 32px;
+}
+.chart figcaption {
+  color: var(--muted);
+}
+.chart figcaption strong {
+  display: block;
+  color: var(--chalk);
+  font-size: 1.25rem;
+}
+.chart-plot {
+  margin-top: 8px;
+  border-radius: 4px;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.chart svg {
+  display: block;
+  overflow: visible;
+}
+.chart text {
+  fill: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.chart .grid {
+  stroke: var(--line);
+}
+.chart .cross {
+  stroke: var(--steel);
+}
+.chart polyline {
+  fill: none;
+  stroke: var(--chalk);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.chart circle {
+  fill: var(--chalk);
+  stroke: var(--ground);
+  stroke-width: 2;
+}
+
+/* ---- Settings and recovery */
+.bars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0 14px;
+}
+.plates {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 8px;
+  margin-top: 20px;
+}
+.plates button {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 10px 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: none;
+  font-weight: 600;
+}
+.plates button[aria-pressed="false"] {
+  color: var(--muted);
+  font-weight: 400;
+  text-decoration: line-through;
+}
+.plates button[aria-pressed="false"] .plate-swatch {
+  opacity: 0.3;
+}
+.plates button[aria-pressed="true"] {
+  border-color: var(--steel);
+  background: var(--raised);
+}
+.plate-swatch {
+  display: grid;
+  align-items: center;
+  height: 52px;
+}
+.plate-swatch span {
+  width: 11px;
+  border-radius: 2px;
+}
+.recovery {
+  display: grid;
+  gap: 16px;
+  padding-top: 64px;
+}
+
+@media (min-width: 960px) {
+  .two-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 64px;
+  }
+  .two-columns > div > .section:first-child {
+    margin-top: 0;
+  }
+  .workout-columns {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 520px);
+    gap: 64px;
+  }
+  .workout-list {
+    display: block;
+  }
+  .strip {
+    display: none;
+  }
+  .rest,
+  .workout-bar {
+    padding-inline: 48px;
+  }
+  .rest-time {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .rest-time {
+    flex: 0 1 300px;
+  }
+
+  /* List and detail side by side. The list scrolls on its own and keeps its place. */
+  .split {
+    display: grid;
+    grid-template-columns: 372px minmax(0, 640px);
+    gap: 40px;
+    max-width: none;
+    padding-block: 0;
+  }
+  .split-list {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    margin-left: -48px;
+    padding: 0 24px 32px 48px;
+    border-right: 1px solid var(--line);
+    overflow-y: auto;
+    width: 396px;
+  }
+  .split-detail {
+    padding-bottom: 40px;
+  }
+}
+@media (max-width: 959px) {
+  .split[data-open] .split-list,
+  .split-hint {
+    display: none;
+  }
+}
+@media (min-width: 960px) {
+  .split-hint {
+    align-self: center;
+  }
+}
+@media (max-width: 359px) {
+  :root {
+    --gutter: 16px;
+  }
+  .roomy {
+    display: none;
+  }
+  .workout .header .button {
+    padding-inline: 12px;
+  }
+  .day {
+    width: 36px;
+    height: 36px;
+  }
+  .rest button {
+    min-width: 46px;
+    padding: 0 6px;
+  }
+}

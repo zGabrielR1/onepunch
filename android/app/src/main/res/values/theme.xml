@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- app_name comes from shared/brand.properties, see build.gradle.kts. -->
+    <color name="ground">#16181B</color>
+
+    <style name="Theme.Onepunch" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:colorBackground">@color/ground</item>
+        <item name="android:windowBackground">@color/ground</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

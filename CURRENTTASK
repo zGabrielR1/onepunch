@@ -1,269 +1,30 @@
-CURRENTTASK: Publish verified RC.3; prepare RC.4 signed candidate for owner-authorized connected-phone QA.
+# Current task
 
-RC.3 exact checked artifacts published at https://github.com/zGabrielR1/onepunch/releases/tag/v1.0.0-rc.3, source 2fc88ad39de104cba15a280a40e95f60f1596e3e. RC.4/code7 changes release identity only; product behavior unchanged. Added physical-device checklist. Owner authorized connected Android test phone; adb devices currently empty, USB/debug authorization requested. No phone installation, data clearing or device QA has occurred. Signed RC.4 build pending.
+Everything was redone as version 2.0.0-beta.1: shared data, web app, server, Android app,
+scripts and docs. The work is on the local branch rework/onepunch-2 and is checked on the
+computer. Results are in PROGRESS.md.
 
-CURRENTTASK: RC.3 signed candidate built and verified; device QA pending.
+On 2026-12-26 the owner asked to commit and publish everything.
 
-RC.3 signed candidate verified: run 42521634710 for 2fc88ad39de104cba15a280a40e95f60f1596e3e passed signed release compilation, 77 JVM tests (zero failures/errors/skips), 21 release-tooling tests, 17 domain/catalog tests, production build, four Go race tests, 226 browser workflow assertions and extracted Linux-bundle smoke checks. Downloaded all artifacts; five checksum entries passed and source/version/release variant matched. Reviewed manual-rest-320.png: timer buttons wrap and inputs remain visible without horizontal clipping.
-Files: build/signed-42521634710/onepunch-signed-candidate-42521634710/.
-Evidence: docs/qa/v1_0_0_rc_3_signed.json; pending device report: docs/qa/v1_0_0_rc_3.json.
-No RC.3 publication or device installation. Next: exact-artifact device QA and independent signing-key backup confirmation; candidate available from the successful Actions run.
+## Next, in this order
 
-Historical entries follow.
+1. Push rework/onepunch-2, run "Signed release candidate" with publishing on, check the
+   downloaded files, then fast-forward main.
+2. Try the published APK on a real phone with docs/DEVICE_QA.md. The owner's test phone, a
+   Samsung SM-A315G with Android 12, had the signed 1.0.0-rc.3 on 2026-11-08, so the update
+   from version 1 can be tried there. Export a backup from the old app first.
 
-CURRENTTASK: RC.3 rest-control improvements prepared; signed hosted verification pending.
+## Waiting for the owner
 
-RC.3/code6 prepared: web manual rest start/restart, −30-second adjustment, expired-deadline extension correction and wrapping narrow-screen controls. Pure domain preserves inputs/sets/history; browser harness adds 45 assertions at five widths for adjustments, persistence and layout. Light checks pass 17 tests; 21 release-tooling tests pass; JS syntax and release identity pass. Signed hosted verification pending; no RC.3 publication/device installation. RC.2 shipment evidence retained below.
+- Where the second copy of the signing key is. build/signing-recovery/ is not in this
+  checkout, and GitHub cannot give the key back. Without it nobody can update an
+  installed app.
 
-CURRENTTASK: Signed RC.2 prerelease shipped; real-device QA and independent key backup remain open.
+## Keep in mind
 
-2026-11-08: Signed RC.2 prerelease published and downloaded files verified.
-Source: 2d6cc0c1a92d9f7b4784173f3359243d65c51cec; run 42514502860.
-Release: https://github.com/zGabrielR1/onepunch/releases/tag/v1.0.0-rc.2
-Hosted signed release build, 77 JVM tests (zero failures/errors/skips), 21 release-tooling tests, web checks/build, four Go race tests, 181 browser workflow assertions, certificate/non-debuggable identity and extracted Linux-bundle smoke checks passed. Publication job passed; local download checksums and source/variant/prerelease identity passed.
-Files: build/published-v1.0.0-rc.2-42514502860/.
-APK SHA-256: 00e05487425e86aea3ccbfe98ad5e365c813eb71d54cc26a57f1f09679f68732.
-Next: exact-artifact physical-device QA in docs/qa/v1_0_0_rc_2.json and independent owner signing-key backup confirmation before stable promotion. No device installation or stable publication performed.
+- Update the server before the apps. Version 2 apps refuse a version 1 server.
+- Do not run npm or Gradle in this folder from Windows. Use scripts/check.sh.
+- scripts/check_android_ui.py was rewritten and has not run. It needs the emulator
+  onepunch-qa, which is not on this computer.
 
-Historical entries follow.
-
-CURRENTTASK: Owner requested GitHub release; signed RC.2 prerelease shipment prepared, host execution pending.
-
-2026-11-08: Explicit authorization to build and ship to GitHub. Added optional publish_prerelease=false input to signed candidate workflow; opt-in publication job depends on successful signed build, validates source/version/certificate/hashes/unused tag and publishes the same files as a prerelease. Stable promotion gates remain separate.
-New check_prerelease.py and eight publication-boundary regression tests pass: total21 release-tooling tests. YAML parsed; shell syntax and release identity checks pass. Product source remains the locally verified 77-JVM/16-web/233-browser tree.
-ship-prerelease.sh requires a clean committed branch, uses GitHub CLI owner authentication, checks tag/repository, pushes exact source without force, dispatches and watches the signed workflow, then downloads/checks release hashes and source. Install gh on host if missing; run script without sudo. No private keys accessed.
-This shell cannot resolve github.com, has no GitHub credential helper/API token or gh, and SSH system-config permissions are restricted. GitHub plugin search supplied no usable connection. No GitHub upload/build/publication has occurred in this session. Host launch is the remaining operational dependency; source/preparation does not imply a published release.
-
-CURRENTTASK: RC.2 development automated verification complete; signed-candidate/device gates remain open.
-
-2026-11-08: Android debug build + 77 JVM tests passed (zero failures/errors/skips). Host web-only run build/verification-sZwVOAeV passed 16 web tests, 13 release-tooling tests, production build, Go race tests, 181 workflow + 52 catalog/layout browser checks (233 total). All 53 source hashes match at review. Reviewed 320px enlarged-text session and picker screenshots; no clipping in those states. Verified 3 GiB/no swap; web peak 1.6G per host.
-Evidence: docs/qa/v1_0_0_rc_2_automated.json and docs/RELEASE_STATUS.md. Source remains uncommitted on base cfdc351, version RC.2/code5. Next: reviewed source commit and fresh signed candidate, exact-artifact physical-device QA, independent key backup confirmation and authorized final promotion. No publication or device installation. Earlier pending-check entries below are historical.
-
-CURRENTTASK: Web production build passed; Go/browser retry after explicit cache configuration.
-
-2026-11-08 host --web-only run build/verification-RaVOXQtL: 16 web tests, 13 release-tooling tests and Vite production build passed. Go failed before compilation because the transient service had no HOME/XDG_CACHE_HOME or GOCACHE. Android's prior 77-test/debug-build pass remains valid separately.
-Updated runner to configure GOCACHE, GOPATH, GOMODCACHE, npm cache and XDG cache explicitly under ignored build/local-tools, plus disk-backed scratch TMPDIR. Verified Go resolves its configured cache/module paths with HOME and XDG_CACHE_HOME removed; shell syntax passes. No Go race/browser pass yet. Next: sudo bash scripts/check-all-local.sh --web-only.
-
-CURRENTTASK: Android build and 77 JVM tests passed on host; web/browser retry pending after npm timeout.
-
-2026-11-08 host run build/verification-XDpBtAva: assembleDebug/testDebugUnitTest BUILD SUCCESSFUL in 5m2s. Parsed copied XML: 14 suites, 77 tests, zero failures/errors/skips, including AssistedLoadTest and HistoryIntegrityTest. APK SHA-256 44ddfeb14d870e55b6b452d2257fbe74dbbcd017664d688fc42a8906dcc59f94. Host systemd report: 3 GiB limit, zero swap, peak 3G.
-Run stopped at npm ci with ETIMEDOUT; no production/browser/Go pass is implied. Added --web-only to run remaining checks without rebuilding Android, bounded npm retry/timeouts and low download concurrency, and report ownership restoration on exit. WEB-PASSED.txt marks only successful web/Go/browser verification; full PASSED.txt remains reserved for a complete job.
-Next host command: sudo bash scripts/check-all-local.sh --web-only. Real Android device UI and signed-release candidate gates remain separate and open. No installation/publication.
-
-CURRENTTASK: Host cap verified by owner; verification awaits missing toolchains.
-
-2026-11-08 host attempt successfully enforced 3 GiB/no swap, then stopped before tests because Go was absent. Local preflight confirms three missing prerequisites: Go, JDK17 and a C compiler. SDK36/build-tools36 are present.
-Updated check-all-local.sh to report all missing prerequisites at once, support --preflight without launching a heavy job, and detect Fedora Temurin JDK17 paths. Shell syntax passes; preflight correctly reports the three missing prerequisites. Fedora setup: install golang, gcc and adoptium-temurin-java-repository, then temurin-17-jdk from the Temurin repository. Re-run the same capped host runner after installation. No fresh Android/browser test pass yet.
-
-CURRENTTASK: 2026-11-08 owner authorized Android/browser execution on main machine; session sandbox still blocks host jobs.
-
-- Rechecked SDK/Chromium availability, system and user systemd buses, and delegated cgroup access. Both bus operations fail with Operation not permitted; cgroup controls are not writable. This is execution-session confinement, not missing owner authorization.
-- Added scripts/check-all-local.sh: one capped host job running source checks, Android debug/JVM, production web build, Go race checks and both real-browser suites serially. Uses separate fresh API files/ports per browser suite and traps server cleanup. Saves source hashes/patch, logs, XML, APK hash and screenshots under build/verification-*; PASSED.txt only on complete success.
-- Host prerequisites: Node 22/npm, Go 1.26, C compiler, JDK17, SDK36/build-tools36, systemd access and network for dependencies. No device installation or publication. Browser assertions do not imply Android device UI testing.
-- Runner shell syntax and browser harness syntax pass. Invoking the runner here fails at the cap launcher before any heavy job starts. Run `sudo bash scripts/check-all-local.sh` from an unrestricted host terminal; default SDK is /var/tmp/onepunch-android-sdk, JDK17 autodetected at standard Debian/Fedora paths.
-- Existing implementation evidence and open release gates follow. Do not describe heavy checks as passed until fresh reports exist.
-
-CURRENTTASK: 2026-11-08 Android immutable-history and web recovery hardening implemented.
-
-- Native finish now rejects active/history ID collisions. Sync rejects changed finished records at every timestamp, retains identical local records, preserves active state and reports a specific history conflict. Backup restore shares the same numeric-equivalence comparator.
-- Added four Android JVM regressions for atomic conflict rejection, numeric/idempotent round trips, metadata/set changes and finish collisions. These are added but not executed here.
-- Web loading distinguishes missing storage from unreadable empty storage and checks nested record structure before render. Sync uses the same check before applying a response. Unfinished strings and timer deadlines are preserved unchanged.
-- Added three web regressions plus 16 browser assertions for invalid sync responses, finish collisions and empty/malformed local storage. Web/domain checks, 13 release tests, JS syntax, release config and whitespace pass; browser/JVM execution pending.
-- Existing heavy-verification limitation persists: required capped systemd workflow is unavailable in this sandbox. No repeated launcher attempt or uncapped fallback this pass. Fresh signed-candidate/device verification and independent key backup still block release.
-- No version bump, hosted dispatch, installation or publication. Earlier context below is historical; latest status is this entry and docs/RELEASE_STATUS.md.
-
-CURRENTTASK: 2026-11-08 assisted-load correction implemented; fresh candidate verification pending.
-
-- Both domains now exclude assisted-pull-up/assisted-chin-up from lifted volume; UIs label assistance explicitly and exclude it from highest-load records. Native load/volume comparisons are omitted for these IDs.
-- Raw values, stable IDs, completed-set counts, history, prefills, replay and version-1 sync/backup formats remain intact; no destructive migration. Old clients need updating for consistent derived metrics.
-- Added one web domain regression and two Android JVM tests; extended browser harness with 45 assertions across five widths for assisted input, reload, finish, history, volume, record exclusion and overflow.
-- Light checks and 13 release-tooling regressions pass. Android tests and new browser assertions are not executed: required capped launcher again fails with systemd bus access denied. No uncapped heavy jobs, hosted dispatch, device install or publication.
-- R6 is implemented, verification pending. Next: capped/hosted build of this source, fresh signed candidate, exact-artifact real-device QA, independent owner signing-key backup, then authorized promotion.
-
-CURRENTTASK: 2026-11-08 release hardening; RC.2 signed-candidate and device gates remain open.
-
-- Reviewed prior RC.2 work at cfdc351; retained 100 exercises/17 templates and version/code unchanged.
-- Fixed web previous-performance suggestions leaking invalid completed rows, fractional routine rest intervals passing validation, and finish replacing immutable history on active/history ID collision.
-- Finish validation now runs before React state replacement, with recoverable feedback and the active workout retained on rejection. Three focused domain regressions added.
-- Current checks: check-light passes both test files (100 exercises/17 templates); 13 Python release-tooling tests pass; release version consistency and git diff --check pass.
-- Heavy verification attempted through scripts/local-limited.sh; systemd bus access denied by this sandbox. No uncapped fallback, fresh build, browser run, Android run, hosted dispatch, device installation or publication.
-- Next: run capped build/browser checks or signed candidate.yml against reviewed source, then exact-artifact real-device QA and independent owner signing-key backup. Prior build evidence below does not verify these edits.
-- New catalog concern: assisted-pull-up/assisted-chin-up record assistance as ordinary kg; this contradicts the backlog boundary and makes kg x reps/maximum-load metrics ambiguous. Resolve cross-client semantics before stable release; preserve IDs and existing data.
-
-CURRENTTASK: 1.0.0-rc.2 source prepared (100 exercises, 17 templates); local validation passing, awaiting signed-candidate dispatch.
-
-2026-11-05 expansion: catalog 60 -> 100 (+40 rep-based kg x reps: 6 Peito, 7 Costas, 9 Pernas, 6 Ombros, 7 Braços, 5 Core; timed holds excluded per backlog). Routines 9 -> 17 (+PPL Empurrar/Puxar/Pernas and 5-day personalized: Dia 1 Pernas, Dia 2 Costas e bíceps, Dia 3 Peito e tríceps, Dia 4 Costas e bíceps B, Dia 5 Peito/tríceps e extras ombros+core). UI: smallest Android text 10sp -> 11sp (Metric 11->12sp). Version 1.0.0-rc.1/code4 -> 1.0.0-rc.2/code5.
-- Light check: "Shared data valid: 100 exercises, 17 templates." 9/9 tests pass.
-- Web: npm test 9/9 pass; npm run build passes (vite 7.3.7, 1583 modules).
-- Go: `go test ./...` passes (Go 1.26.0 local). `-race` skipped locally: no gcc/cgo on this Fedora host; hosted CI will cover -race.
-- Browser: 120 checks (check_web.mjs) + 52 checks (check_catalog_ui.mjs) = 172 pass at 1440/1024/768/390/320 against disposable API on :8098 with real Go API. Screenshots in build/qa-after/.
-- Native local: assembleDebug + 71 JVM tests pass (0 failures/errors/skips) with JDK 17 / SDK 36. Debug APK android/app/build/outputs/apk/debug/app-debug.apk, SHA-256 156bf35d96459bc8d592dd2affca50b362fdf422f61e871b64fd4cb41f93779d (18 MB).
-- Android VM: AVD onepunch-qa (Android 35 google_apis x86_64) created and emulator binary launched (gfxstream init ok) but host crashed/exited before sys.boot_completed; `adb devices` never showed emulator-5580. Logs: /tmp/opencode/emulator.log. No check_android_ui.py run; physical-device QA still pending separately.
-- SSH origin switched to git@github.com:zGabrielR1/onepunch.git; branches release/1.0.0-rc.1 (12e3ad7) and release/1.0.0-rc.2 (a1ddef4) pushed.
-- Next: dispatch Signed release candidate (candidate.yml) on release/1.0.0-rc.2 via GitHub Actions web UI (gh not authed locally), then exact-artifact device QA before any promotion. Real-phone QA and independent key backup remain blockers.
-
-CURRENTTASK: Implementing the 1.0 release plan; 1.0.0-rc.1 source prepared.
-
-2026-10-30 continuation: hardened web finished-history sync. Different content
-under an existing workout ID now rejects the whole local merge, regardless of
-timestamps; identical wire records retain the local copy. React validates the
-merge inside the async error handler against the latest rendered workspace, so
-conflicts show feedback without crashing or losing edits made during the request.
-- Shared validation and nine domain/catalog tests passed.
-- Production web build passed under the verified 3 GiB/no-swap cap (467 MB peak).
-- 120 browser checks passed at five widths against a disposable real Go API,
-  including conflict feedback, unchanged local storage and successful retry;
-  capped run peaked at 881.1 MB, zero swap. Server stopped on runner exit.
-- No Android source changed, native build or publication performed. Real-phone
-  signed-candidate QA and independent signing-key backup remain release blockers.
-
-2026-10-30 verification pass: the two items left pending on 2026-10-29 (final
-browser rerun after the last CSS refinements, and native build/emulator evidence)
-are now closed on this working tree.
-- Web: production build and six domain tests passed; Go race tests passed.
-- Browser: rebuilt web client served by the real Go API on 127.0.0.1:8098 with
-disposable state files -> 116 workflow checks at 1440/1024/768/390/320 plus 52
-catalog/layout checks at 1440/768/390/320 = 168 total, all passing. Each suite uses
-its own fresh state file; sharing one file made the history count assertion fail
-because earlier suites leave synced workouts.
-- Native, capped workflow (3 GiB, no swap, 200% CPU, 30 min): assembleDebug and
-71 JVM tests passed, zero failures/errors/skips. Debug APK 18,430,663 bytes,
-SHA-256 e7c52e739e85a14b42c6980a74886df3ad52848f6702f9e5ad3c1b5cc85c05c3.
-- Native emulator QA: disposable AVD onepunch-qa (Android 15, 720x1280 @320dpi)
-passed nine checks: accent-insensitive search, equipment filter with 60-exercise
-count, completed set and 12.5 kg load persisted, survival across process restart
-and a 1.3 font-scale change, no premature history, exactly one completed set in
-history, new catalog ID retained. Evidence: build/qa-android/report.json plus
-screenshots; reviewed session-large-font and library-filtered, no clipping.
-- Harness fixes in scripts/check_android_ui.py were needed for these to run: the
-resume card must be tapped from the dump that found it (its rest-timer prefix
-changes), and the post-restart set row must be scrolled into view.
-- Emulator stopped afterwards and no onepunch systemd units remain active. No
-publication, no physical-device install; android/gradlew mode untouched.
-- Tooling rebuilt after the old build/ cache was removed: Android SDK at
-/var/tmp/onepunch-android-sdk (platform 36, build-tools 36.0.0; the emulator SDK
-is /var/tmp/onepunch-emulator-sdk), Playwright in /var/tmp/onepunch-qa-tools,
-scratch runners and logs in build/qa and /var/tmp/onepunch-qa-run.
-- Remaining blockers are unchanged: P0 exact-artifact QA of the signed RC on a
-real phone, independent owner signing-key backup, then authorized stable promotion.
-
-STOPPED at owner's explicit request: "STOP IT WE ARE GOING TO BUILD LATER".
-Do not resume builds, emulator or test jobs until requested. Confirmed zero
-onepunch-local systemd units running after stopping. Source changes preserved.
-Local APK compilation and 71 JVM tests passed; verified artifact/report:
-android/app/build/outputs/apk/debug/app-debug.apk and build/android-local-result.json.
-168 browser checks and Go race tests passed before two final CSS refinements;
-those final CSS changes still need a rerun. Emulator UI QA remains unfinished.
-Linux /tmp is RAM-backed: future capped builds use disk-backed /var/tmp.
-
-2026-10-29 active request: owner explicitly authorizes LOCAL compilation and
-testing with a maximum RAM limit, superseding the old no-local-build policy.
-Implemented a verified 3 GiB cgroup process-tree cap, no swap, CPU quota 200%,
-one Gradle worker and 30-minute timeout. Scripts: local-limited.sh and
-check-android-local.sh. A first native build was interrupted by a session restart;
-cached dependencies survived. Capped checks are being resumed with compiler
-cache/source snapshots on disk-backed Linux /var/tmp to avoid slow Windows-
-mounted cache I/O. /tmp is RAM-backed here and must not hold build/emulator data.
-
-Current changes: catalog 27 -> 60 (original IDs/templates preserved), shared
-search semantics and equipment filters in both clients, native picker empty
-feedback/counts, readable active-set fields/previous values, responsive hero
-and web typography/contrast/touch targets. New browser tests caught and prompted
-a fix for the equipment select's accessible label. Baseline 116 browser checks,
-six domain tests and local Go race tests passed. Web inspector improved from
-6 FAIL to 0 FAIL; final rerun and native build/emulator evidence remain pending.
-Temporary orchestration/logs: build/resume-qa.sh, build/qa-before, build/qa-after.
-Do not publish or install on physical devices. Preserve android/gradlew mode.
-
-2026-10-29 owner feedback: prioritize broader exercise coverage, visual bug
-reproduction and design refinement through actual use. Source review and ordered
-acceptance criteria: docs/PRODUCT_QUALITY_BACKLOG.md. Confirmed 27 exercises,
-tiny active-set labels/fixed previous-value column and picker feedback gaps.
-No product source changes or new runtime/build/device verification this pass.
-Signed-candidate and real-device release gates below remain in effect.
-
-Latest: owner authorized a new permanent release key. Created restricted ignored
-recovery directory build/signing-recovery and configured five GitHub secrets.
-Signed candidate run 40607494288 for 3a7c705 passed: release APK, 70 JVM tests,
-13 release-tooling tests, four Go race tests, 116 browser checks, web build/domain,
-certificate/non-debuggable identity and extracted-bundle smoke validation.
-Files downloaded to build/signed-40607494288; all checksums passed. Debug RC run
-40607216559 passed too. Pending exact-artifact device report is
-docs/qa/v1_0_0_rc_1.json. Next: independent owner key backup, real-device QA,
-then final-version build and final QA before authorized stable promotion.
-No device installation or publication performed.
-
-User request: Now build it. Signed hosted candidate/promotion workflows, persistent
-release signing configuration, exact-artifact/certificate/QA checks, extracted
-Linux-bundle smoke test, readiness inventory, release operations and RC notes
-are implemented. Added raw original-record recovery export for unreadable native
-workspace/draft data. Source review includes existing native feature increments.
-
-Local checks: 13 dependency-free Python release regression cases, lightweight
-shared/web checks, release-version validation, actionlint and diff whitespace pass.
-No local native compiler, Gradle/Go build, emulator or browser suite run.
-Owner signing-key choice requested; no signing secrets existed at inspection.
-Do not invent signing or device evidence. Device QA is still pending.
-
-Prior build-only run 40606230105 (d80e67e) completed successfully; its results do
-not verify this new source. Next: hosted build-only verification of RC source;
-configure owner signing after their choice, then signed candidate and device QA.
-No publication/device installation authorized by this implementation step.
-Preserve the pre-existing android/gradlew executable-mode difference.
-
-Previous task context follows (historical; not a new build instruction):
-
-Current request: build the current app. Added hosted build-only mode (`publish:
-false`) retaining verified files as `onepunch-build`, without another release.
-Hosted run 40606230105 succeeded for d80e67e: 54 Android JVM tests, four Go
-race tests and 116 browser checks; web build/domain and APK signature passed.
-Downloaded verified files into build/hosted-40606230105; all checksums passed.
-Device UI testing remains pending. No new release was published.
-
-Owner scope: projects/onepunch; native Kotlin/Compose workout planner/logger,
-Português (Brasil), kg, with React web companion and personal Go sync API.
-Never compile native code or generate APKs on the development PC. Use the hosted
-release workflow. User authorized features and a 0.3.0 release; the trailing
-"and" did not imply another requirement.
-
-Latest delivered: v0.3.0, published as a private-repository prerelease from
-738a12b287b4abf952bf29249a6f721d133265c7. GitHub run 40558518832 passed:
-54 Android JVM tests (zero failures/errors/skips), four Go race tests, 116 browser
-checks, web domain/build checks and APK signature verification.
-Release: https://github.com/zGabrielR1/onepunch/releases/tag/v0.3.0
-
-0.3.0 features:
-- Native history search by title/exercise/equipment/note, accent-insensitive, with
-  30/90-day filters; displayed totals and recorded loads follow the result set.
-- Native JSON backup/restore via system document picker, including active inputs,
-  rest deadline and draft. Validate before preview/confirmation; immutable-history
-  conflicts reject the whole merge. Local active/draft take priority.
-- Restore keeps an exportable pre-restore snapshot. Files and merged exports have
-  an 8 MiB limit. Equal-date routine conflicts become deduplicated copies.
-- shared/release.properties drives native version, tag, notes and manifest;
-  hosted CI checks matching web package versions and refuses existing tags.
-
-Previous milestones include nine editable seven-exercise templates / 27 exercises,
-routine drafts/archive/restore, per-exercise history/replay, active exercise
-reorder/replacement, session naming/progress and a detailed finish review.
-
-Verification boundary: all compilation and automated checks ran remotely.
-Android device UI/file-picker/interruption QA remains pending: docs/NATIVE_QA.md.
-Published assets are fresh; older local build/ and web/dist artifacts were not
-replaced. APK is debug-signed with a temporary certificate, so in-place updates
-from older builds may be rejected. Use a separate test device/profile and keep
-any existing installation with personal data.
-
-Preserve personal records and unrelated edits, including the pre-existing
-android/gradlew executable-mode difference. Do not install on devices, change
-repository visibility or upload to Drive. Full implementation history: PROGRESS.md.
-
-Next native source increment (unreleased): manual rest start from each active
-exercise menu, −30s/+30s controls and click-time expiry handling. Source-only
-check passed; WorkoutRestTest added but not compiled/run. No new APK or release.
-
-Additional unreleased native work completed with three agents: routine draft
-exercise replacement preserving position/targets; factual two-session exercise
-comparisons; strict local workspace-envelope reading to preserve malformed data.
-11 new Kotlin regression tests added for this increment; not compiled/run.
-Lightweight shared/web checks and diff whitespace checks passed. No publication.
+The task file from before the rework: git show 07d51d7:CURRENTTASK

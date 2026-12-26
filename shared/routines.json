@@ -1,869 +1,155 @@
 [
-  {
-    "id": "upper-a",
-    "name": "Superior A",
-    "note": "Peito, costas, ombros e braços. Modelo editável: escolha e ajuste os exercícios; não é necessário realizar todos.",
-    "updatedAt": 1,
-    "archived": false,
-    "exercises": [
-      {
-        "exerciseId": "bench-press",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "lat-pulldown",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "seated-row",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "shoulder-press",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "lateral-raise",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "triceps-pushdown",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "barbell-curl",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      }
-    ]
-  },
-  {
-    "id": "lower-a",
-    "name": "Inferior A",
-    "note": "Agachamento, posteriores, panturrilhas e core. Modelo editável: escolha e ajuste os exercícios; não é necessário realizar todos.",
-    "updatedAt": 1,
-    "archived": false,
-    "exercises": [
-      {
-        "exerciseId": "squat",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "leg-press",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "romanian-deadlift",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "leg-curl",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "leg-extension",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "calf-raise",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "crunch",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      }
-    ]
-  },
-  {
-    "id": "upper-b",
-    "name": "Superior B",
-    "note": "Variações de remadas, peito, ombros e braços. Modelo editável: escolha e ajuste os exercícios; não é necessário realizar todos.",
-    "updatedAt": 1,
-    "archived": false,
-    "exercises": [
-      {
-        "exerciseId": "seated-row",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "incline-dumbbell",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "dumbbell-row",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "cable-fly",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "lateral-raise",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "hammer-curl",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "triceps-pushdown",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      }
-    ]
-  },
-  {
-    "id": "lower-b",
-    "name": "Inferior B",
-    "note": "Variações de pernas, glúteos e core. Modelo editável: escolha e ajuste os exercícios; não é necessário realizar todos.",
-    "updatedAt": 1,
-    "archived": false,
-    "exercises": [
-      {
-        "exerciseId": "leg-press",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "reverse-lunge",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "hip-thrust",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "leg-curl",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "leg-extension",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "calf-raise",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "reverse-crunch",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      }
-    ]
-  },
-  {
-    "id": "push",
-    "name": "Empurrar · peito, ombros e tríceps",
-    "note": "Exemplo de divisão por movimentos de empurrar. Modelo editável: escolha e ajuste os exercícios; não é necessário realizar todos.",
-    "updatedAt": 1,
-    "archived": false,
-    "exercises": [
-      {
-        "exerciseId": "bench-press",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "incline-dumbbell",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "cable-fly",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "shoulder-press",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "lateral-raise",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "triceps-pushdown",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "overhead-triceps",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      }
-    ]
-  },
-  {
-    "id": "pull",
-    "name": "Puxar · costas e bíceps",
-    "note": "Exemplo de divisão por movimentos de puxar. Modelo editável: escolha e ajuste os exercícios; não é necessário realizar todos.",
-    "updatedAt": 1,
-    "archived": false,
-    "exercises": [
-      {
-        "exerciseId": "lat-pulldown",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "seated-row",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "dumbbell-row",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "face-pull",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "barbell-curl",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "hammer-curl",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "reverse-curl",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      }
-    ]
-  },
-  {
-    "id": "full-body-a",
-    "name": "Corpo inteiro A",
-    "note": "Exemplo com membros inferiores, superiores e core. Modelo editável: escolha e ajuste os exercícios; não é necessário realizar todos.",
-    "updatedAt": 1,
-    "archived": false,
-    "exercises": [
-      {
-        "exerciseId": "squat",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "bench-press",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "seated-row",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "romanian-deadlift",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "shoulder-press",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "barbell-curl",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "crunch",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      }
-    ]
-  },
-  {
-    "id": "full-body-b",
-    "name": "Corpo inteiro B",
-    "note": "Outra seleção de exercícios para o corpo inteiro. Modelo editável: escolha e ajuste os exercícios; não é necessário realizar todos.",
-    "updatedAt": 1,
-    "archived": false,
-    "exercises": [
-      {
-        "exerciseId": "leg-press",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "incline-dumbbell",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "lat-pulldown",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "hip-thrust",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "lateral-raise",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "triceps-pushdown",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "reverse-crunch",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      }
-    ]
-  },
-  {
-    "id": "dumbbells",
-    "name": "Com halteres",
-    "note": "Exemplo com halteres e banco. Modelo editável: escolha e ajuste os exercícios; não é necessário realizar todos.",
-    "updatedAt": 1,
-    "archived": false,
-    "exercises": [
-      {
-        "exerciseId": "goblet-squat",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "dumbbell-rdl",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "incline-dumbbell",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "dumbbell-row",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "shoulder-press",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "hammer-curl",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "overhead-triceps",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      }
-    ]
-  },
-  {
-    "id": "ppl-push",
-    "name": "PPL · Empurrar",
-    "note": "Push do split PPL: peito, ombros e tríceps. Modelo editável: escolha e ajuste os exercícios; não é necessário realizar todos.",
-    "updatedAt": 1,
-    "archived": false,
-    "exercises": [
-      {
-        "exerciseId": "bench-press",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "smith-bench-press",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "incline-dumbbell",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "barbell-overhead-press",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "lateral-raise",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "triceps-pushdown",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "overhead-triceps",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      }
-    ]
-  },
-  {
-    "id": "ppl-pull",
-    "name": "PPL · Puxar",
-    "note": "Pull do split PPL: costas e bíceps. Modelo editável: escolha e ajuste os exercícios; não é necessário realizar todos.",
-    "updatedAt": 1,
-    "archived": false,
-    "exercises": [
-      {
-        "exerciseId": "lat-pulldown",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "t-bar-row",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "barbell-row",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "face-pull",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "barbell-curl",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "incline-curl",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "hammer-curl",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      }
-    ]
-  },
-  {
-    "id": "ppl-legs",
-    "name": "PPL · Pernas",
-    "note": "Legs do split PPL: quadríceps, posteriores, panturrilhas e core. Modelo editável: escolha e ajuste os exercícios; não é necessário realizar todos.",
-    "updatedAt": 1,
-    "archived": false,
-    "exercises": [
-      {
-        "exerciseId": "squat",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "leg-press",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "romanian-deadlift",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "leg-curl",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "leg-extension",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "standing-calf-raise",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "crunch",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      }
-    ]
-  },
-  {
-    "id": "personal-legs",
-    "name": "Dia 1 · Pernas",
-    "note": "Dia 1 da divisão personalizada: pernas. Modelo editável: escolha e ajuste os exercícios; não é necessário realizar todos.",
-    "updatedAt": 1,
-    "archived": false,
-    "exercises": [
-      {
-        "exerciseId": "squat",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "leg-press",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "sumo-deadlift",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "leg-curl",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "hip-thrust",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "calf-raise",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "hanging-leg-raise",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      }
-    ]
-  },
-  {
-    "id": "personal-back-biceps",
-    "name": "Dia 2 · Costas e bíceps",
-    "note": "Dia 2 da divisão personalizada: costas e bíceps. Modelo editável: escolha e ajuste os exercícios; não é necessário realizar todos.",
-    "updatedAt": 1,
-    "archived": false,
-    "exercises": [
-      {
-        "exerciseId": "pull-up",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "lat-pulldown",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "barbell-row",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "t-bar-row",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "barbell-curl",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "dumbbell-curl",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "hammer-curl",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      }
-    ]
-  },
-  {
-    "id": "personal-chest-triceps",
-    "name": "Dia 3 · Peito e tríceps",
-    "note": "Dia 3 da divisão personalizada: peito e tríceps. Modelo editável: escolha e ajuste os exercícios; não é necessário realizar todos.",
-    "updatedAt": 1,
-    "archived": false,
-    "exercises": [
-      {
-        "exerciseId": "bench-press",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "incline-barbell-press",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "cable-fly",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "dips",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "triceps-pushdown",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "overhead-triceps",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "lying-triceps-extension",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      }
-    ]
-  },
-  {
-    "id": "personal-back-biceps-b",
-    "name": "Dia 4 · Costas e bíceps B",
-    "note": "Dia 4 da divisão personalizada: variação de costas e bíceps. Modelo editável: escolha e ajuste os exercícios; não é necessário realizar todos.",
-    "updatedAt": 1,
-    "archived": false,
-    "exercises": [
-      {
-        "exerciseId": "chin-up",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "machine-row",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "dumbbell-row",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "cable-pullover",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "face-pull",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "preacher-curl",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "concentration-curl",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      }
-    ]
-  },
-  {
-    "id": "personal-chest-triceps-extra",
-    "name": "Dia 5 · Peito, tríceps e extras",
-    "note": "Dia 5 da divisão personalizada: peito, tríceps, ombros e core. Modelo editável: escolha e ajuste os exercícios; não é necessário realizar todos.",
-    "updatedAt": 1,
-    "archived": false,
-    "exercises": [
-      {
-        "exerciseId": "smith-bench-press",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "incline-dumbbell",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "pec-deck",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "triceps-pushdown",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "cable-kickback",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "machine-shoulder-press",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      },
-      {
-        "exerciseId": "cable-crunch",
-        "sets": 3,
-        "reps": 10,
-        "restSeconds": 90
-      }
-    ]
-  }
+  {"id":"upper-a","name":"Superior A","note":"Peito, costas, ombros e braços.","group":"Superior e inferior","groupNote":"Quatro dias por semana, alternando a parte de cima e a de baixo.","updatedAt":1,"archived":false,"exercises":[
+    {"exerciseId":"bench-press","sets":4,"reps":6,"repsMax":8,"restSeconds":150},
+    {"exerciseId":"lat-pulldown","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"seated-row","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"shoulder-press","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"lateral-raise","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"triceps-pushdown","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"barbell-curl","sets":3,"reps":10,"repsMax":15,"restSeconds":60}
+  ]},
+  {"id":"lower-a","name":"Inferior A","note":"Agachamento, posteriores, panturrilhas e core.","group":"Superior e inferior","groupNote":"Quatro dias por semana, alternando a parte de cima e a de baixo.","updatedAt":1,"archived":false,"exercises":[
+    {"exerciseId":"squat","sets":4,"reps":6,"repsMax":8,"restSeconds":150},
+    {"exerciseId":"leg-press","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"romanian-deadlift","sets":3,"reps":6,"repsMax":10,"restSeconds":120},
+    {"exerciseId":"leg-curl","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"leg-extension","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"calf-raise","sets":3,"reps":12,"repsMax":20,"restSeconds":45},
+    {"exerciseId":"crunch","sets":3,"reps":12,"repsMax":20,"restSeconds":45}
+  ]},
+  {"id":"upper-b","name":"Superior B","note":"Remadas, peito, ombros e braços.","group":"Superior e inferior","groupNote":"Quatro dias por semana, alternando a parte de cima e a de baixo.","updatedAt":1,"archived":false,"exercises":[
+    {"exerciseId":"seated-row","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"incline-dumbbell","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"dumbbell-row","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"cable-fly","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"lateral-raise","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"hammer-curl","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"triceps-pushdown","sets":3,"reps":10,"repsMax":15,"restSeconds":60}
+  ]},
+  {"id":"lower-b","name":"Inferior B","note":"Leg press, glúteos, panturrilhas e core.","group":"Superior e inferior","groupNote":"Quatro dias por semana, alternando a parte de cima e a de baixo.","updatedAt":1,"archived":false,"exercises":[
+    {"exerciseId":"leg-press","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"reverse-lunge","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"hip-thrust","sets":3,"reps":6,"repsMax":10,"restSeconds":120},
+    {"exerciseId":"leg-curl","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"leg-extension","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"calf-raise","sets":3,"reps":12,"repsMax":20,"restSeconds":45},
+    {"exerciseId":"reverse-crunch","sets":3,"reps":12,"repsMax":20,"restSeconds":45}
+  ]},
+  {"id":"ppl-push","name":"Empurrar","note":"Peito, ombros e tríceps.","group":"Empurrar, puxar e pernas","groupNote":"Três treinos em sequência. Repita o ciclo conforme os seus dias.","updatedAt":1,"archived":false,"exercises":[
+    {"exerciseId":"bench-press","sets":4,"reps":6,"repsMax":8,"restSeconds":150},
+    {"exerciseId":"smith-bench-press","sets":3,"reps":6,"repsMax":10,"restSeconds":120},
+    {"exerciseId":"incline-dumbbell","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"barbell-overhead-press","sets":3,"reps":6,"repsMax":10,"restSeconds":120},
+    {"exerciseId":"lateral-raise","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"triceps-pushdown","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"overhead-triceps","sets":3,"reps":10,"repsMax":15,"restSeconds":60}
+  ]},
+  {"id":"ppl-pull","name":"Puxar","note":"Costas e bíceps.","group":"Empurrar, puxar e pernas","groupNote":"Três treinos em sequência. Repita o ciclo conforme os seus dias.","updatedAt":1,"archived":false,"exercises":[
+    {"exerciseId":"lat-pulldown","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"t-bar-row","sets":3,"reps":6,"repsMax":10,"restSeconds":120},
+    {"exerciseId":"barbell-row","sets":3,"reps":6,"repsMax":10,"restSeconds":120},
+    {"exerciseId":"face-pull","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"barbell-curl","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"incline-curl","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"hammer-curl","sets":3,"reps":10,"repsMax":15,"restSeconds":60}
+  ]},
+  {"id":"ppl-legs","name":"Pernas","note":"Quadríceps, posteriores, panturrilhas e core.","group":"Empurrar, puxar e pernas","groupNote":"Três treinos em sequência. Repita o ciclo conforme os seus dias.","updatedAt":1,"archived":false,"exercises":[
+    {"exerciseId":"squat","sets":4,"reps":6,"repsMax":8,"restSeconds":150},
+    {"exerciseId":"leg-press","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"romanian-deadlift","sets":3,"reps":6,"repsMax":10,"restSeconds":120},
+    {"exerciseId":"leg-curl","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"leg-extension","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"standing-calf-raise","sets":3,"reps":12,"repsMax":20,"restSeconds":45},
+    {"exerciseId":"crunch","sets":3,"reps":12,"repsMax":20,"restSeconds":45}
+  ]},
+  {"id":"full-body-a","name":"Corpo inteiro A","note":"Agachamento, supino, remada e acessórios.","group":"Corpo inteiro","groupNote":"Dois treinos que alternam, para dois ou três dias por semana.","updatedAt":1,"archived":false,"exercises":[
+    {"exerciseId":"squat","sets":4,"reps":6,"repsMax":8,"restSeconds":150},
+    {"exerciseId":"bench-press","sets":3,"reps":6,"repsMax":10,"restSeconds":120},
+    {"exerciseId":"seated-row","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"romanian-deadlift","sets":3,"reps":6,"repsMax":10,"restSeconds":120},
+    {"exerciseId":"shoulder-press","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"barbell-curl","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"crunch","sets":3,"reps":12,"repsMax":20,"restSeconds":45}
+  ]},
+  {"id":"full-body-b","name":"Corpo inteiro B","note":"Leg press, puxada, elevação pélvica e acessórios.","group":"Corpo inteiro","groupNote":"Dois treinos que alternam, para dois ou três dias por semana.","updatedAt":1,"archived":false,"exercises":[
+    {"exerciseId":"leg-press","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"incline-dumbbell","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"lat-pulldown","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"hip-thrust","sets":3,"reps":6,"repsMax":10,"restSeconds":120},
+    {"exerciseId":"lateral-raise","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"triceps-pushdown","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"reverse-crunch","sets":3,"reps":12,"repsMax":20,"restSeconds":45}
+  ]},
+  {"id":"personal-legs","name":"Dia 1 · Pernas","note":"Quadríceps, posteriores, glúteos, panturrilhas e core.","group":"Cinco dias","groupNote":"Pernas uma vez; costas e peito duas vezes, com exercícios diferentes.","updatedAt":1,"archived":false,"exercises":[
+    {"exerciseId":"squat","sets":4,"reps":6,"repsMax":8,"restSeconds":150},
+    {"exerciseId":"leg-press","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"sumo-deadlift","sets":3,"reps":6,"repsMax":10,"restSeconds":120},
+    {"exerciseId":"leg-curl","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"hip-thrust","sets":3,"reps":6,"repsMax":10,"restSeconds":120},
+    {"exerciseId":"calf-raise","sets":3,"reps":12,"repsMax":20,"restSeconds":45},
+    {"exerciseId":"hanging-leg-raise","sets":3,"reps":12,"repsMax":20,"restSeconds":45}
+  ]},
+  {"id":"personal-back-biceps","name":"Dia 2 · Costas e bíceps","note":"Barra fixa, remadas pesadas e roscas.","group":"Cinco dias","groupNote":"Pernas uma vez; costas e peito duas vezes, com exercícios diferentes.","updatedAt":1,"archived":false,"exercises":[
+    {"exerciseId":"pull-up","sets":4,"reps":6,"repsMax":8,"restSeconds":150},
+    {"exerciseId":"lat-pulldown","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"barbell-row","sets":3,"reps":6,"repsMax":10,"restSeconds":120},
+    {"exerciseId":"t-bar-row","sets":3,"reps":6,"repsMax":10,"restSeconds":120},
+    {"exerciseId":"barbell-curl","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"dumbbell-curl","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"hammer-curl","sets":3,"reps":10,"repsMax":15,"restSeconds":60}
+  ]},
+  {"id":"personal-chest-triceps","name":"Dia 3 · Peito e tríceps","note":"Supinos, paralelas e tríceps.","group":"Cinco dias","groupNote":"Pernas uma vez; costas e peito duas vezes, com exercícios diferentes.","updatedAt":1,"archived":false,"exercises":[
+    {"exerciseId":"bench-press","sets":4,"reps":6,"repsMax":8,"restSeconds":150},
+    {"exerciseId":"incline-barbell-press","sets":3,"reps":6,"repsMax":10,"restSeconds":120},
+    {"exerciseId":"cable-fly","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"dips","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"triceps-pushdown","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"overhead-triceps","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"lying-triceps-extension","sets":3,"reps":10,"repsMax":15,"restSeconds":60}
+  ]},
+  {"id":"personal-back-biceps-b","name":"Dia 4 · Costas e bíceps B","note":"Variação do dia 2, com máquina e polia.","group":"Cinco dias","groupNote":"Pernas uma vez; costas e peito duas vezes, com exercícios diferentes.","updatedAt":1,"archived":false,"exercises":[
+    {"exerciseId":"chin-up","sets":4,"reps":6,"repsMax":8,"restSeconds":150},
+    {"exerciseId":"machine-row","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"dumbbell-row","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"cable-pullover","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"face-pull","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"preacher-curl","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"concentration-curl","sets":3,"reps":10,"repsMax":15,"restSeconds":60}
+  ]},
+  {"id":"personal-chest-triceps-extra","name":"Dia 5 · Peito, tríceps e extras","note":"Variação do dia 3, com ombros e core.","group":"Cinco dias","groupNote":"Pernas uma vez; costas e peito duas vezes, com exercícios diferentes.","updatedAt":1,"archived":false,"exercises":[
+    {"exerciseId":"smith-bench-press","sets":4,"reps":6,"repsMax":8,"restSeconds":150},
+    {"exerciseId":"incline-dumbbell","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"pec-deck","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"triceps-pushdown","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"cable-kickback","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"machine-shoulder-press","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"cable-crunch","sets":3,"reps":12,"repsMax":20,"restSeconds":45}
+  ]},
+  {"id":"push","name":"Peito, ombros e tríceps","note":"Só movimentos de empurrar.","group":"Avulsos","groupNote":"Treinos soltos, para usar quando quiser.","updatedAt":1,"archived":false,"exercises":[
+    {"exerciseId":"bench-press","sets":4,"reps":6,"repsMax":8,"restSeconds":150},
+    {"exerciseId":"incline-dumbbell","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"cable-fly","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"shoulder-press","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"lateral-raise","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"triceps-pushdown","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"overhead-triceps","sets":3,"reps":10,"repsMax":15,"restSeconds":60}
+  ]},
+  {"id":"pull","name":"Costas, bíceps e antebraços","note":"Só movimentos de puxar.","group":"Avulsos","groupNote":"Treinos soltos, para usar quando quiser.","updatedAt":1,"archived":false,"exercises":[
+    {"exerciseId":"lat-pulldown","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"seated-row","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"dumbbell-row","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"face-pull","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"barbell-curl","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"hammer-curl","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"reverse-curl","sets":3,"reps":10,"repsMax":15,"restSeconds":60}
+  ]},
+  {"id":"dumbbells","name":"Só com halteres","note":"Corpo inteiro com halteres e um banco.","group":"Avulsos","groupNote":"Treinos soltos, para usar quando quiser.","updatedAt":1,"archived":false,"exercises":[
+    {"exerciseId":"goblet-squat","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"dumbbell-rdl","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"incline-dumbbell","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"dumbbell-row","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"shoulder-press","sets":3,"reps":8,"repsMax":12,"restSeconds":90},
+    {"exerciseId":"hammer-curl","sets":3,"reps":10,"repsMax":15,"restSeconds":60},
+    {"exerciseId":"overhead-triceps","sets":3,"reps":10,"repsMax":15,"restSeconds":60}
+  ]}
 ]

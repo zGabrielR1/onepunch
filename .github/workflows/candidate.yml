@@ -15,6 +15,11 @@ concurrency:
 permissions:
   contents: read
 
+# Named, so that GitHub also stops when a command before a pipe fails.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   candidate:
     runs-on: ubuntu-24.04
@@ -52,14 +57,15 @@ jobs:
           done
           umask 077
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/onepunch-release.jks"
-      - name: Signed release APK and release JVM tests (hosted only)
+      - name: Signed release APK, tests and lint
         working-directory: android
         env:
           ONEPUNCH_KEYSTORE_PATH: ${{ runner.temp }}/onepunch-release.jks
           ONEPUNCH_KEYSTORE_PASSWORD: ${{ secrets.ONEPUNCH_KEYSTORE_PASSWORD }}
           ONEPUNCH_KEY_ALIAS: ${{ secrets.ONEPUNCH_KEY_ALIAS }}
           ONEPUNCH_KEY_PASSWORD: ${{ secrets.ONEPUNCH_KEY_PASSWORD }}
-        run: bash ./gradlew --no-daemon --max-workers=2 :app:assembleRelease :app:testReleaseUnitTest
+          ONEPUNCH_SCREENS: ${{ github.workspace }}/build/android-screens
+        run: bash ./gradlew --no-daemon --max-workers=2 :app:assembleRelease :app:testReleaseUnitTest :app:lintRelease
       - name: Release tooling regression checks
         run: python -m unittest discover -s scripts -p 'test_release*.py'
       - name: Web domain checks and production bundle
@@ -67,12 +73,17 @@ jobs:
           npm ci --prefix web --no-audit --no-fund
           node --max-old-space-size=128 scripts/check-light.mjs
           npm run build --prefix web
-      - name: Go race checks and Linux binary
+      - name: Go format, vet and race checks
         working-directory: server
         run: |
+          unformatted="$(gofmt -l .)"
+          if [[ -n "$unformatted" ]]; then echo "Run gofmt on: $unformatted"; exit 1; fi
+          go vet ./...
           go test -race -json ./... > ../build-go-tests.json
-          mkdir -p ../build
-          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -buildvcs=false -o ../build/onepunch-api .
+      - name: Linux bundle, started once from its archive
+        run: |
+          bash scripts/make-bundle.sh
+          python scripts/check_release_bundle.py
       - name: Install isolated browser QA tooling
         run: |
           npm install --prefix "$RUNNER_TEMP/browser-qa" --no-save --no-audit --no-fund playwright@1.56.1
@@ -80,6 +91,7 @@ jobs:
       - name: Browser workflows with disposable API data
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/browser-qa/node_modules/playwright/index.mjs
+          ONEPUNCH_QA_OUT: build/browser-screens
         run: |
           build/onepunch-api -addr 127.0.0.1:8098 -data "$RUNNER_TEMP/onepunch-qa-state.json" -catalog shared/catalog.json -web web/dist > "$RUNNER_TEMP/onepunch-api.log" 2>&1 &
           api_pid=$!
@@ -95,16 +107,9 @@ jobs:
           ANDROID_VARIANT: release
           ONEPUNCH_CERT_SHA256: ${{ secrets.ONEPUNCH_CERT_SHA256 }}
         run: |
-          mkdir -p build/release/onepunch-linux-amd64/{server,shared,web}
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs android/app/build/outputs/apk/release/app-release.apk > build/release/apk-signature.txt
           "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging android/app/build/outputs/apk/release/app-release.apk > build/release/apk-badging.txt
           cp android/app/build/outputs/apk/release/app-release.apk "build/release/onepunch-$RELEASE_TAG.apk"
-          cp build/onepunch-api build/release/onepunch-linux-amd64/server/
-          cp shared/catalog.json shared/routines.json shared/brand.properties build/release/onepunch-linux-amd64/shared/
-          cp -r web/dist build/release/onepunch-linux-amd64/web/
-          cp docs/DISTRIBUTION.md build/release/onepunch-linux-amd64/README.md
-          tar -czf "build/release/onepunch-$RELEASE_TAG-linux-amd64.tar.gz" -C build/release onepunch-linux-amd64
-          python scripts/check_release_bundle.py
           python scripts/release_manifest.py
           cd build/release
           sha256sum ./*.apk ./*.tar.gz verification.json apk-signature.txt apk-badging.txt > SHA256SUMS.txt
@@ -119,7 +124,8 @@ jobs:
             android/app/build/test-results/
             build-go-tests.json
             build-browser-checks.txt
-            /tmp/onepunch-qa/
+            build/browser-screens/
+            build/android-screens/
             build/release/verification.json
       - name: Retain verified build files
         uses: actions/upload-artifact@v7

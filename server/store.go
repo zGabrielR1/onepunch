@@ -1,195 +1,215 @@
 package main
 
 import (
+	"cmp"
 	"encoding/json"
 	"errors"
 	"fmt"
-	"math"
+	"io/fs"
 	"os"
 	"path/filepath"
-	"sort"
+	"slices"
+	"strings"
 	"sync"
 )
 
-type ExerciseSpec struct {
-	ExerciseID  string `json:"exerciseId"`
-	Sets        int    `json:"sets"`
-	Reps        int    `json:"reps"`
-	RestSeconds int    `json:"restSeconds"`
-}
-type Routine struct {
-	ID        string         `json:"id"`
-	Name      string         `json:"name"`
-	Note      string         `json:"note"`
-	UpdatedAt int64          `json:"updatedAt"`
-	Archived  bool           `json:"archived"`
-	Exercises []ExerciseSpec `json:"exercises"`
-}
-type Set struct {
-	ID         string  `json:"id"`
-	ExerciseID string  `json:"exerciseId"`
-	Weight     float64 `json:"weight"`
-	Reps       int     `json:"reps"`
-	Done       bool    `json:"done"`
-}
-type Workout struct {
-	ID        string  `json:"id"`
-	RoutineID *string `json:"routineId"`
-	Title     string  `json:"title"`
-	StartedAt int64   `json:"startedAt"`
-	EndedAt   int64   `json:"endedAt"`
-	UpdatedAt int64   `json:"updatedAt"`
-	Note      string  `json:"note"`
-	Sets      []Set   `json:"sets"`
-}
+const formatVersion = 2
+
+// State is what the data file holds. Version 1 files have no version field.
 type State struct {
-	Routines []Routine `json:"routines"`
-	Workouts []Workout `json:"workouts"`
-	Revision int64     `json:"revision"`
+	Version  int   `json:"version"`
+	Revision int64 `json:"revision"`
+	Records
 }
+
+// Store keeps the records of one person in memory and in one file. The file is
+// replaced as a whole, so it always holds a complete state.
 type Store struct {
 	mu      sync.Mutex
 	path    string
+	builtIn map[string]bool
 	state   State
-	catalog map[string]bool
+	lock    *os.File
 }
 
-func NewStore(path string, catalog map[string]bool) (*Store, error) {
-	s := &Store{path: path, catalog: catalog, state: State{Routines: []Routine{}, Workouts: []Workout{}}}
+var (
+	errConflict = errors.New("conflict")
+	errInvalid  = errors.New("invalid")
+)
+
+func OpenStore(path string, builtIn map[string]bool) (*Store, error) {
+	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
+		return nil, err
+	}
+	lock, err := lockFile(path + ".lock")
+	if err != nil {
+		return nil, fmt.Errorf("%s is in use by another server: %w", path, err)
+	}
+	s := &Store{path: path, builtIn: builtIn, lock: lock, state: State{Version: formatVersion, Records: Records{
+		Routines: []Routine{}, Workouts: []Workout{}, Exercises: []Exercise{},
+	}}}
 	raw, err := os.ReadFile(path)
+	if errors.Is(err, fs.ErrNotExist) {
+		return s, nil
+	}
 	if err == nil {
-		err = json.Unmarshal(raw, &s.state)
-	} else if errors.Is(err, os.ErrNotExist) {
-		err = nil
+		err = s.read(raw)
 	}
 	if err != nil {
-		return nil, fmt.Errorf("read store: %w", err)
-	}
-	if s.state.Routines == nil {
-		s.state.Routines = []Routine{}
-	}
-	if s.state.Workouts == nil {
-		s.state.Workouts = []Workout{}
+		s.Close()
+		return nil, fmt.Errorf("cannot read %s, and it was left as it is: %w", path, err)
 	}
 	return s, nil
 }
-func (s *Store) validate(in State) error {
-	if len(in.Routines) > 500 || len(in.Workouts) > 10000 {
-		return errors.New("limite de registros excedido")
+
+func (s *Store) read(raw []byte) error {
+	stored := State{Version: 1}
+	if err := json.Unmarshal(raw, &stored); err != nil {
+		return err
 	}
-	ids := map[string]bool{}
-	for _, r := range in.Routines {
-		if r.ID == "" || len(r.ID) > 100 || ids["r"+r.ID] || r.Name == "" || len(r.Name) > 240 || r.UpdatedAt < 1 || len(r.Exercises) == 0 || len(r.Exercises) > 50 {
-			return errors.New("rotina inválida")
-		}
-		ids["r"+r.ID] = true
-		seen := map[string]bool{}
-		for _, e := range r.Exercises {
-			if !s.catalog[e.ExerciseID] || seen[e.ExerciseID] || e.Sets < 1 || e.Sets > 20 || e.Reps < 1 || e.Reps > 1000 || e.RestSeconds < 0 || e.RestSeconds > 600 {
-				return errors.New("exercício da rotina inválido")
-			}
-			seen[e.ExerciseID] = true
-		}
+	if stored.Version > formatVersion {
+		return fmt.Errorf("it was written by a newer server (version %d)", stored.Version)
 	}
-	for _, w := range in.Workouts {
-		if w.ID == "" || len(w.ID) > 100 || ids["w"+w.ID] || w.Title == "" || w.StartedAt < 1 || w.EndedAt < w.StartedAt || w.UpdatedAt < 1 || len(w.Sets) == 0 || len(w.Sets) > 1000 {
-			return errors.New("treino inválido")
-		}
-		ids["w"+w.ID] = true
-		seen := map[string]bool{}
-		for _, set := range w.Sets {
-			if set.ID == "" || seen[set.ID] || !s.catalog[set.ExerciseID] || !set.Done || math.IsNaN(set.Weight) || math.IsInf(set.Weight, 0) || set.Weight < 0 || set.Weight > 2000 || set.Reps < 1 || set.Reps > 1000 {
-				return errors.New("série inválida")
-			}
-			seen[set.ID] = true
-		}
+	if err := stored.check(s.known); err != nil {
+		return err
 	}
+	stored.Routines = slices.Concat([]Routine{}, stored.Routines)
+	stored.Workouts = slices.Concat([]Workout{}, stored.Workouts)
+	stored.Exercises = slices.Concat([]Exercise{}, stored.Exercises)
+	s.state = stored
 	return nil
 }
-func (s *Store) Sync(in State) (State, error) {
+
+func (s *Store) Close() error { return s.lock.Close() }
+
+func (s *Store) known(exerciseID string) bool {
+	return s.builtIn[exerciseID] || slices.ContainsFunc(s.state.Exercises, func(e Exercise) bool { return e.ID == exerciseID })
+}
+
+// Sync merges what a client sent and returns everything. Either all of it is
+// stored or nothing is. It takes ownership of the records it is given.
+func (s *Store) Sync(in Records, contract int) (State, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if err := s.validate(in); err != nil {
-		return State{}, err
+	if err := in.check(s.known); err != nil {
+		return State{}, fmt.Errorf("%w: %w", errInvalid, err)
 	}
-	// Own the incoming slices: caller edits must never mutate committed history.
-	incoming, err := json.Marshal(in)
+	next, changed, err := merge(s.state, in, contract >= 2)
 	if err != nil {
 		return State{}, err
 	}
-	var owned State
-	if err = json.Unmarshal(incoming, &owned); err != nil {
-		return State{}, err
+	if changed {
+		next.Revision++
+		if err := s.save(next); err != nil {
+			return State{}, err
+		}
+		s.state = next
 	}
+	return s.state, nil
+}
 
-	in = owned
-	next := State{Revision: s.state.Revision + 1, Routines: []Routine{}, Workouts: []Workout{}}
-	routines := map[string]Routine{}
-	for _, r := range s.state.Routines {
-		routines[r.ID] = r
+func merge(current State, in Records, withKind bool) (State, bool, error) {
+	next := State{Version: formatVersion, Revision: current.Revision}
+	workouts, changed := slices.Clone(current.Workouts), false
+	index := map[string]int{}
+	for i, workout := range workouts {
+		index[workout.ID] = i
 	}
-	for _, r := range in.Routines {
-		if prior, ok := routines[r.ID]; !ok || r.UpdatedAt > prior.UpdatedAt {
-			routines[r.ID] = r
+	for _, workout := range in.Workouts {
+		i, exists := index[workout.ID]
+		if exists && !workouts[i].same(workout, withKind) {
+			return State{}, false, fmt.Errorf("%w: %q", errConflict, workouts[i].Title)
+		}
+		if !exists {
+			workouts, changed = append(workouts, workout), true
 		}
 	}
-	workouts := map[string]Workout{}
-	for _, w := range s.state.Workouts {
-		workouts[w.ID] = w
+	slices.SortFunc(workouts, func(a, b Workout) int {
+		return cmp.Or(cmp.Compare(b.EndedAt, a.EndedAt), cmp.Compare(b.StartedAt, a.StartedAt), strings.Compare(a.ID, b.ID))
+	})
+	next.Workouts = workouts
+
+	routines, newRoutines := newer(current.Routines, in.Routines, func(r Routine) (string, int64) { return r.ID, r.UpdatedAt })
+	exercises, newExercises := newer(current.Exercises, in.Exercises, func(e Exercise) (string, int64) { return e.ID, e.UpdatedAt })
+	next.Routines, next.Exercises = routines, exercises
+	if len(next.Routines) > maxRoutines || len(next.Workouts) > maxWorkouts || len(next.Exercises) > maxExercises {
+		return State{}, false, fmt.Errorf("%w: %w", errInvalid, errTooMany)
 	}
-	for _, w := range in.Workouts {
-		if prior, ok := workouts[w.ID]; ok {
-			a, _ := json.Marshal(prior)
-			b, _ := json.Marshal(w)
-			if string(a) != string(b) {
-				return State{}, errors.New("treino já sincronizado com conteúdo diferente")
-			}
-		} else {
-			workouts[w.ID] = w
+	return next, changed || newRoutines || newExercises, nil
+}
+
+// newer keeps the later edit of each record. A tie keeps what was already here.
+func newer[T any](current, incoming []T, key func(T) (string, int64)) ([]T, bool) {
+	merged, changed := slices.Clone(current), false
+	index := map[string]int{}
+	for i, record := range merged {
+		id, _ := key(record)
+		index[id] = i
+	}
+	for _, record := range incoming {
+		id, updated := key(record)
+		i, exists := index[id]
+		if !exists {
+			merged, changed = append(merged, record), true
+		} else if _, before := key(merged[i]); updated > before {
+			merged[i], changed = record, true
 		}
 	}
-	for _, r := range routines {
-		next.Routines = append(next.Routines, r)
-	}
-	for _, w := range workouts {
-		next.Workouts = append(next.Workouts, w)
-	}
-	sort.Slice(next.Routines, func(i, j int) bool { return next.Routines[i].ID < next.Routines[j].ID })
-	sort.Slice(next.Workouts, func(i, j int) bool { return next.Workouts[i].EndedAt > next.Workouts[j].EndedAt })
-	if len(next.Routines) > 500 || len(next.Workouts) > 10000 {
-		return State{}, errors.New("limite de registros excedido")
-	}
+	slices.SortFunc(merged, func(a, b T) int {
+		left, _ := key(a)
+		right, _ := key(b)
+		return strings.Compare(left, right)
+	})
+	return merged, changed
+}
+
+func (s *Store) save(next State) error {
 	raw, err := json.MarshalIndent(next, "", "  ")
 	if err != nil {
-		return State{}, err
+		return err
 	}
-	if err = os.MkdirAll(filepath.Dir(s.path), 0700); err != nil {
-		return State{}, err
+	if s.state.Version < formatVersion {
+		if err := keepOriginal(s.path, s.path+".v1"); err != nil {
+			return fmt.Errorf("keep the version 1 file: %w", err)
+		}
 	}
-	f, err := os.CreateTemp(filepath.Dir(s.path), ".state-*")
+	return writeFile(s.path, raw)
+}
+
+// keepOriginal copies the old file once, before it is replaced for the first time.
+func keepOriginal(path, copyPath string) error {
+	if _, err := os.Stat(copyPath); err == nil {
+		return nil
+	}
+	raw, err := os.ReadFile(path)
 	if err != nil {
-		return State{}, err
+		return err
 	}
-	temp := f.Name()
-	defer os.Remove(temp)
-	if _, err = f.Write(raw); err != nil {
-		f.Close()
-		return State{}, err
+	return writeFile(copyPath, raw)
+}
+
+// writeFile replaces a file in one step: readers see the old content or the new.
+func writeFile(path string, raw []byte) error {
+	folder := filepath.Dir(path)
+	file, err := os.CreateTemp(folder, ".state-*")
+	if err != nil {
+		return err
 	}
-	if err = f.Sync(); err != nil {
-		f.Close()
-		return State{}, err
+	defer os.Remove(file.Name())
+	_, err = file.Write(raw)
+	if err == nil {
+		err = file.Sync()
 	}
-	if err = f.Close(); err != nil {
-		return State{}, err
+	if err := errors.Join(err, file.Close()); err != nil {
+		return err
 	}
-	if err = os.Rename(temp, s.path); err != nil {
-		return State{}, err
+	if err := os.Rename(file.Name(), path); err != nil {
+		return err
 	}
-	s.state = next
-	var snapshot State
-	if err = json.Unmarshal(raw, &snapshot); err != nil {
-		return State{}, err
+	// Makes the rename itself survive a power cut where the system supports it.
+	if dir, err := os.Open(folder); err == nil {
+		_ = dir.Sync()
+		dir.Close()
 	}
-	return snapshot, nil
+	return nil
 }

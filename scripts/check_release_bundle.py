@@ -1,4 +1,4 @@
-"""Hosted-only smoke test of the extracted Linux distribution with disposable data."""
+"""Unpacks the Linux bundle, starts it once with a throwaway data file and asks it for the app."""
 import json
 from pathlib import Path
 import subprocess

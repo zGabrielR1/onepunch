@@ -5,11 +5,10 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
 
 from release_manifest import collect_results, sha256, verify_apk_metadata
 from promote_release import REQUIRED_CHECKS, validate_candidate
-from release_config import read_release_config
+from release_config import read_release_config, set_version
 
 FINGERPRINT = 'ab' * 32
 CONFIG = {'version': '1.0.0', 'androidVersionCode': '5'}
@@ -155,13 +154,54 @@ class PromotionTest(unittest.TestCase):
 
 
 class ConfigTest(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        for folder in ('shared', 'web', 'docs/releases'):
+            (self.root / folder).mkdir(parents=True)
+        self.write_properties('1.0.0-rc.3', 6, 'true')
+        (self.root / 'web/package.json').write_text(json.dumps({'name': 'web', 'version': '1.0.0-rc.3'}))
+        # A dependency can have the same version as this project.
+        self.dependency = {'version': '1.0.0-rc.3', 'resolved': 'https://example.test/helper-1.0.0-rc.3.tgz', 'integrity': 'sha512-x'}
+        (self.root / 'web/package-lock.json').write_text(json.dumps({
+            'name': 'web', 'version': '1.0.0-rc.3',
+            'packages': {'': {'name': 'web', 'version': '1.0.0-rc.3'}, 'node_modules/helper': self.dependency}}))
+        (self.root / 'docs/releases/v1.0.0-rc.3.md').write_text('Notes')
+
+    def write_properties(self, version, code, prerelease):
+        (self.root / 'shared/release.properties').write_text(
+            f'version={version}\nandroidVersionCode={code}\nprerelease={prerelease}\n')
+
     def test_candidate_cannot_declare_stable(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            (root / 'shared').mkdir()
-            (root / 'shared/release.properties').write_text('version=1.0.0-rc.1\nandroidVersionCode=4\nprerelease=false\n')
-            with patch('release_config.ROOT', root), self.assertRaisesRegex(ValueError, 'cannot be marked stable'):
-                read_release_config()
+        self.write_properties('1.0.0-rc.3', 6, 'false')
+        with self.assertRaisesRegex(ValueError, 'cannot be marked stable'):
+            read_release_config(self.root)
+
+    def test_files_must_agree_and_notes_must_exist(self):
+        self.assertEqual(read_release_config(self.root)['version'], '1.0.0-rc.3')
+        self.write_properties('1.0.0-rc.4', 7, 'true')
+        with self.assertRaisesRegex(ValueError, 'disagree'):
+            read_release_config(self.root)
+        set_version('1.0.0', 8, self.root)
+        with self.assertRaisesRegex(ValueError, 'notes are missing'):
+            read_release_config(self.root)
+
+    def test_new_version_leaves_dependencies_alone(self):
+        set_version('1.0.0', 7, self.root)
+        (self.root / 'docs/releases/v1.0.0.md').write_text('Notes')
+        self.assertEqual(read_release_config(self.root), {'version': '1.0.0', 'androidVersionCode': '7', 'prerelease': 'false'})
+        lock = json.loads((self.root / 'web/package-lock.json').read_text())
+        self.assertEqual(lock['packages']['node_modules/helper'], self.dependency)
+        set_version('1.1.0-beta.1', 8, self.root)
+        self.assertIn('prerelease=true', (self.root / 'shared/release.properties').read_text())
+
+    def test_wrong_version_or_code_changes_nothing(self):
+        before = (self.root / 'shared/release.properties').read_text()
+        for version, code in [('2.0', 7), ('v2.0.0', 7), ('2.0.0', 6), ('2.0.0', 5)]:
+            with self.subTest(version=version, code=code), self.assertRaises(ValueError):
+                set_version(version, code, self.root)
+        self.assertEqual((self.root / 'shared/release.properties').read_text(), before)
 
 
 if __name__ == '__main__':

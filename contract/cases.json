@@ -1,0 +1,345 @@
+{
+  "about": "Shared test cases. web/src/domain/contract.test.mjs, server/contract_test.go and the Android ContractTest load this file, so a rule changed in one place fails in the others. All records here are invented test data.",
+
+  "weights": [
+    { "text": "20", "value": 20 },
+    { "text": "20,5", "value": 20.5 },
+    { "text": "20.5", "value": 20.5 },
+    { "text": " 20 ", "value": 20 },
+    { "text": "20,", "value": 20 },
+    { "text": ",5", "value": 0.5 },
+    { "text": "0", "value": 0 },
+    { "text": "007", "value": 7 },
+    { "text": "", "value": null },
+    { "text": " ", "value": null },
+    { "text": ",", "value": null },
+    { "text": "abc", "value": null },
+    { "text": "-5", "value": null },
+    { "text": "1e3", "value": null },
+    { "text": "0x10", "value": null },
+    { "text": "20f", "value": null },
+    { "text": "1.000,5", "value": null },
+    { "text": "20 kg", "value": null },
+    { "text": "NaN", "value": null }
+  ],
+  "reps": [
+    { "text": "10", "value": 10 },
+    { "text": " 8 ", "value": 8 },
+    { "text": "010", "value": 10 },
+    { "text": "0", "value": 0 },
+    { "text": "", "value": null },
+    { "text": "2,5", "value": null },
+    { "text": "10.0", "value": null },
+    { "text": "-3", "value": null },
+    { "text": "99999999999", "value": null }
+  ],
+  "format": [
+    { "value": 20, "text": "20", "input": "20" },
+    { "value": 20.5, "text": "20,5", "input": "20,5" },
+    { "value": 21.25, "text": "21,25", "input": "21,25" },
+    { "value": 0, "text": "0", "input": "0" },
+    { "value": 1250.5, "text": "1.250,5", "input": "1250,5" },
+    { "value": 12345, "text": "12.345", "input": "12345" }
+  ],
+  "validSets": [
+    { "weight": "20", "reps": "10", "valid": true },
+    { "weight": "0", "reps": "1", "valid": true },
+    { "weight": "2000", "reps": "1000", "valid": true },
+    { "weight": "2000,5", "reps": "1", "valid": false },
+    { "weight": "", "reps": "10", "valid": false },
+    { "weight": "20", "reps": "", "valid": false },
+    { "weight": "20", "reps": "0", "valid": false },
+    { "weight": "20", "reps": "1001", "valid": false },
+    { "weight": "20", "reps": "2,5", "valid": false }
+  ],
+
+  "wording": {
+    "about": "How the clients write numbers. Spaces that must not break a line are plain spaces here.",
+    "scheme": [
+      { "sets": 4, "reps": 6, "repsMax": 8, "text": "4 × 6–8" },
+      { "sets": 3, "reps": 10, "text": "3 × 10" }
+    ],
+    "load": [
+      { "load": "barbell", "weight": 82.5, "text": "82,5 kg" },
+      { "load": "machine", "weight": 0, "text": "0 kg" },
+      { "load": "bodyweight", "weight": 0, "text": "peso do corpo" },
+      { "load": "bodyweight", "weight": 10, "text": "+10 kg" },
+      { "load": "assisted", "weight": 40, "text": "40 kg de ajuda" }
+    ],
+    "sets": [
+      { "load": "barbell", "sets": [[82.5, 8]], "text": "82,5 kg × 8" },
+      { "load": "barbell", "sets": [[80, 8], [80, 8], [80, 7], [85, 5], [80, 6]], "text": "80 kg × 8, 8, 7 · 85 kg × 5 · 80 kg × 6" },
+      { "load": "bodyweight", "sets": [[0, 12], [0, 10]], "text": "peso do corpo × 12, 10" }
+    ],
+    "plates": [
+      { "total": 80, "bar": 20, "sides": 2, "text": "25 · 5 por lado" },
+      { "total": 20, "bar": 20, "sides": 2, "text": "Só a barra de 20 kg" },
+      { "total": 15, "bar": 20, "sides": 2, "text": "Menos que a barra, que pesa 20 kg" },
+      { "total": 81, "bar": 20, "sides": 2, "text": "25 · 5 por lado, soma 80 kg: faltam 1 kg" },
+      { "total": 40, "bar": 20, "sides": 1, "text": "20 de um lado" }
+    ],
+    "hands": [
+      { "load": "dumbbells", "weight": 32, "text": "2 halteres de 16 kg" },
+      { "load": "dumbbells", "weight": 0, "text": null },
+      { "load": "barbell", "weight": 32, "text": null }
+    ],
+    "rest": [
+      { "seconds": 0, "text": "sem descanso" },
+      { "seconds": 45, "text": "45 s" },
+      { "seconds": 120, "text": "2 min" },
+      { "seconds": 150, "text": "2 min 30 s" }
+    ],
+    "duration": [
+      { "minutes": 0, "text": "0 min" },
+      { "minutes": 48, "text": "48 min" },
+      { "minutes": 65, "text": "1 h 05 min" }
+    ],
+    "clock": [
+      { "seconds": 0, "text": "0:00" },
+      { "seconds": 72, "text": "1:12" },
+      { "seconds": 3723, "text": "1:02:03" }
+    ],
+    "problem": [
+      { "weight": "22,5", "reps": "8", "field": null },
+      { "weight": "0", "reps": "8", "field": null },
+      { "weight": "", "reps": "8", "field": "weight", "text": "Falta a carga. Sem peso, use 0." },
+      { "weight": "abc", "reps": "8", "field": "weight", "text": "A carga precisa ser um número, como 22,5." },
+      { "weight": "2001", "reps": "8", "field": "weight", "text": "A carga pode ir até 2.000 kg." },
+      { "weight": "20", "reps": "", "field": "reps", "text": "Faltam as repetições." },
+      { "weight": "20", "reps": "0", "field": "reps", "text": "Faltam as repetições." },
+      { "weight": "20", "reps": "1001", "field": "reps", "text": "As repetições podem ir até 1.000." }
+    ]
+  },
+
+  "volume": [
+    {
+      "name": "zero load is valid and assistance and warm-ups never count",
+      "sets": [
+        { "exerciseId": "squat", "weight": 20.5, "reps": 10 },
+        { "exerciseId": "push-up", "weight": 0, "reps": 15 },
+        { "exerciseId": "squat", "weight": 60, "reps": 5, "kind": "warmup" },
+        { "exerciseId": "assisted-pull-up", "weight": 40, "reps": 8 },
+        { "exerciseId": "assisted-chin-up", "weight": 35.5, "reps": 8 }
+      ],
+      "volume": 205
+    },
+    {
+      "name": "decimals add up",
+      "sets": [
+        { "exerciseId": "bench-press", "weight": 22.5, "reps": 8 },
+        { "exerciseId": "bench-press", "weight": 47.5, "reps": 5 }
+      ],
+      "volume": 417.5
+    },
+    {
+      "name": "half a cent rounds up everywhere",
+      "sets": [{ "exerciseId": "bench-press", "weight": 0.125, "reps": 1 }],
+      "volume": 0.13
+    },
+    { "name": "nothing done", "sets": [], "volume": 0 }
+  ],
+
+  "plates": [
+    { "total": 100, "bar": 20, "sides": 2, "plates": [25, 20, 15, 10, 5, 2.5, 1.25], "perSide": [25, 15], "loaded": 100 },
+    { "total": 20, "bar": 20, "sides": 2, "plates": [25, 20, 15, 10, 5, 2.5, 1.25], "perSide": [], "loaded": 20 },
+    { "total": 60, "bar": 20, "sides": 2, "plates": [25, 20, 15, 10, 5, 2.5, 1.25], "perSide": [20], "loaded": 60 },
+    { "total": 142.5, "bar": 20, "sides": 2, "plates": [25, 20, 15, 10, 5, 2.5, 1.25], "perSide": [25, 25, 10, 1.25], "loaded": 142.5 },
+    { "total": 220, "bar": 20, "sides": 2, "plates": [25, 20, 15, 10, 5, 2.5, 1.25], "perSide": [25, 25, 25, 25], "loaded": 220 },
+    { "total": 101, "bar": 20, "sides": 2, "plates": [25, 20, 15, 10, 5, 2.5, 1.25], "perSide": [25, 15], "loaded": 100 },
+    { "total": 15, "bar": 20, "sides": 2, "plates": [25, 20, 15, 10, 5, 2.5, 1.25], "perSide": [], "loaded": 20 },
+    { "total": 62.5, "bar": 20, "sides": 1, "plates": [25, 20, 15, 10, 5, 2.5, 1.25], "perSide": [25, 15, 2.5], "loaded": 62.5 },
+    { "total": 60, "bar": 20, "sides": 2, "plates": [15, 10], "perSide": [10, 10], "loaded": 60 },
+    { "total": 34, "bar": 10, "sides": 2, "plates": [10, 5, 2, 1], "perSide": [10, 2], "loaded": 34 },
+    { "total": 100, "bar": 20, "sides": 2, "plates": [], "perSide": [], "loaded": 20 }
+  ],
+
+  "records": [
+    { "history": [], "set": [100, 5], "record": null },
+    { "history": [[100, 5], [90, 8]], "set": [102.5, 3], "record": "weight" },
+    { "history": [[100, 5], [90, 8]], "set": [100, 6], "record": "reps" },
+    { "history": [[100, 5], [90, 8]], "set": [100, 5], "record": null },
+    { "history": [[100, 5], [90, 8]], "set": [95, 8], "record": "reps" },
+    { "history": [[100, 5], [90, 8]], "set": [80, 8], "record": null },
+    { "history": [[100, 5], [90, 8]], "set": [80, 9], "record": "reps" },
+    { "history": [[100, 5], [90, 8]], "set": [60, 6], "record": null },
+    { "history": [[0, 10]], "set": [0, 11], "record": "reps" },
+    { "history": [[0, 10]], "set": [0, 10], "record": null },
+    { "history": [[0, 10]], "set": [5, 3], "record": "weight" }
+  ],
+
+  "prefill": [
+    {
+      "name": "no history leaves the load empty",
+      "spec": { "exerciseId": "squat", "sets": 2, "reps": 8, "repsMax": 12, "restSeconds": 90 },
+      "last": [],
+      "sets": [{ "weight": "", "reps": "8" }, { "weight": "", "reps": "8" }]
+    },
+    {
+      "name": "warm-ups come back and a missing set repeats the last one",
+      "spec": { "exerciseId": "squat", "sets": 3, "reps": 5, "restSeconds": 120 },
+      "last": [
+        { "weight": 40, "reps": 8, "kind": "warmup" },
+        { "weight": 102.5, "reps": 6 },
+        { "weight": 100, "reps": 5 }
+      ],
+      "sets": [
+        { "weight": "40", "reps": "8", "kind": "warmup" },
+        { "weight": "102,5", "reps": "6" },
+        { "weight": "100", "reps": "5" },
+        { "weight": "100", "reps": "5" }
+      ]
+    },
+    {
+      "name": "the plan decides how many sets there are",
+      "spec": { "exerciseId": "squat", "sets": 1, "reps": 5, "restSeconds": 120 },
+      "last": [{ "weight": 100, "reps": 5 }, { "weight": 95, "reps": 5 }],
+      "sets": [{ "weight": "100", "reps": "5" }]
+    }
+  ],
+
+  "nextRoutine": [
+    { "name": "no routines", "routines": [], "workouts": [], "next": null },
+    {
+      "name": "no history starts at the first one",
+      "routines": [{ "id": "a", "updatedAt": 1, "archived": true }, { "id": "b", "updatedAt": 1 }, { "id": "c", "updatedAt": 1 }],
+      "workouts": [],
+      "next": "b"
+    },
+    {
+      "name": "a routine not done yet comes before repeating",
+      "routines": [{ "id": "a", "updatedAt": 1700000000000 }, { "id": "b", "updatedAt": 1700000000000 }, { "id": "c", "updatedAt": 1700000000000 }],
+      "workouts": [{ "routineId": "a", "endedAt": 1700086400000 }],
+      "next": "b"
+    },
+    {
+      "name": "a full cycle starts again at the oldest",
+      "routines": [{ "id": "a", "updatedAt": 1700000000000 }, { "id": "b", "updatedAt": 1700000000000 }, { "id": "c", "updatedAt": 1700000000000 }],
+      "workouts": [
+        { "routineId": "c", "endedAt": 1700259200000 },
+        { "routineId": "b", "endedAt": 1700172800000 },
+        { "routineId": "a", "endedAt": 1700086400000 }
+      ],
+      "next": "a"
+    },
+    {
+      "name": "archived routines leave the rotation",
+      "routines": [{ "id": "a", "updatedAt": 1700000000000 }, { "id": "b", "updatedAt": 1700000000000, "archived": true }, { "id": "c", "updatedAt": 1700000000000 }],
+      "workouts": [{ "routineId": "a", "endedAt": 1700086400000 }, { "routineId": "c", "endedAt": 1699913600000 }],
+      "next": "c"
+    },
+    {
+      "name": "examples nobody uses and routines left for over four weeks are ignored",
+      "routines": [
+        { "id": "example", "updatedAt": 1 },
+        { "id": "abandoned", "updatedAt": 1600000000000 },
+        { "id": "a", "updatedAt": 1600000000000 },
+        { "id": "b", "updatedAt": 1600000000000 }
+      ],
+      "workouts": [
+        { "routineId": "a", "endedAt": 1700086400000 },
+        { "routineId": "b", "endedAt": 1699913600000 },
+        { "routineId": "abandoned", "endedAt": 1690000000000 }
+      ],
+      "next": "b"
+    },
+    {
+      "name": "only free workouts so far",
+      "routines": [{ "id": "a", "updatedAt": 1 }, { "id": "b", "updatedAt": 1 }],
+      "workouts": [{ "routineId": null, "endedAt": 1700086400000 }],
+      "next": "a"
+    }
+  ],
+
+  "merge": [
+    {
+      "name": "newer routines and custom exercises win, equal and older ones keep the local copy",
+      "local": {
+        "routines": [
+          { "id": "r1", "name": "Local antiga", "note": "", "updatedAt": 10, "archived": false, "exercises": [{ "exerciseId": "squat", "sets": 3, "reps": 5, "restSeconds": 90 }] },
+          { "id": "r2", "name": "Local nova", "note": "", "updatedAt": 30, "archived": false, "exercises": [{ "exerciseId": "squat", "sets": 3, "reps": 5, "restSeconds": 90 }] },
+          { "id": "r3", "name": "Local igual", "note": "", "updatedAt": 20, "archived": false, "exercises": [{ "exerciseId": "squat", "sets": 3, "reps": 5, "restSeconds": 90 }] }
+        ],
+        "workouts": [],
+        "exercises": [{ "id": "custom-1", "name": "Remada cavalinho", "muscle": "Costas", "equipment": "Máquina", "description": "", "updatedAt": 10, "archived": false }]
+      },
+      "remote": {
+        "routines": [
+          { "id": "r1", "name": "Remota nova", "note": "", "updatedAt": 20, "archived": true, "exercises": [{ "exerciseId": "squat", "sets": 4, "reps": 6, "repsMax": 8, "restSeconds": 150, "note": "Banco 4" }] },
+          { "id": "r2", "name": "Remota antiga", "note": "", "updatedAt": 20, "archived": false, "exercises": [{ "exerciseId": "squat", "sets": 3, "reps": 5, "restSeconds": 90 }] },
+          { "id": "r3", "name": "Remota igual", "note": "", "updatedAt": 20, "archived": false, "exercises": [{ "exerciseId": "squat", "sets": 3, "reps": 5, "restSeconds": 90 }] },
+          { "id": "r4", "name": "Só remota", "note": "", "updatedAt": 5, "archived": false, "exercises": [{ "exerciseId": "custom-1", "sets": 3, "reps": 5, "restSeconds": 0 }] }
+        ],
+        "workouts": [],
+        "exercises": [{ "id": "custom-1", "name": "Remada cavalinho baixa", "muscle": "Costas", "equipment": "Barra", "description": "", "updatedAt": 11, "archived": false }]
+      },
+      "routineNames": { "r1": "Remota nova", "r2": "Local nova", "r3": "Local igual", "r4": "Só remota" },
+      "exerciseNames": { "custom-1": "Remada cavalinho baixa" },
+      "workoutIds": []
+    },
+    {
+      "name": "new workouts are added and ordered by most recent",
+      "local": {
+        "routines": [], "exercises": [],
+        "workouts": [{ "id": "w1", "routineId": null, "title": "Um", "startedAt": 1000, "endedAt": 2000, "updatedAt": 2000, "note": "", "sets": [{ "id": "s1", "exerciseId": "squat", "weight": 20.5, "reps": 10, "done": true }] }]
+      },
+      "remote": {
+        "routines": [], "exercises": [],
+        "workouts": [
+          { "id": "w2", "routineId": "r9", "title": "Dois", "startedAt": 3000, "endedAt": 4000, "updatedAt": 4000, "note": "Bom", "sets": [{ "id": "s2", "exerciseId": "squat", "weight": 60, "reps": 5, "done": true, "kind": "warmup" }, { "id": "s3", "exerciseId": "squat", "weight": 80, "reps": 5, "done": true }] },
+          { "id": "w1", "routineId": null, "title": "Um", "startedAt": 1000, "endedAt": 2000, "updatedAt": 2000, "note": "", "sets": [{ "id": "s1", "exerciseId": "squat", "weight": 20.5, "reps": 10, "done": true }] }
+        ]
+      },
+      "routineNames": {}, "exerciseNames": {}, "workoutIds": ["w2", "w1"]
+    },
+    {
+      "name": "changed history rejects everything",
+      "local": {
+        "routines": [], "exercises": [],
+        "workouts": [{ "id": "w1", "routineId": null, "title": "Um", "startedAt": 1000, "endedAt": 2000, "updatedAt": 2000, "note": "", "sets": [{ "id": "s1", "exerciseId": "squat", "weight": 20.5, "reps": 10, "done": true }] }]
+      },
+      "remote": {
+        "routines": [], "exercises": [],
+        "workouts": [{ "id": "w1", "routineId": null, "title": "Um", "startedAt": 1000, "endedAt": 2000, "updatedAt": 9000, "note": "", "sets": [{ "id": "s1", "exerciseId": "squat", "weight": 21, "reps": 10, "done": true }] }]
+      },
+      "conflict": true
+    },
+    {
+      "name": "a set that became a warm-up is changed history too",
+      "local": {
+        "routines": [], "exercises": [],
+        "workouts": [{ "id": "w1", "routineId": null, "title": "Um", "startedAt": 1000, "endedAt": 2000, "updatedAt": 2000, "note": "", "sets": [{ "id": "s1", "exerciseId": "squat", "weight": 20.5, "reps": 10, "done": true }] }]
+      },
+      "remote": {
+        "routines": [], "exercises": [],
+        "workouts": [{ "id": "w1", "routineId": null, "title": "Um", "startedAt": 1000, "endedAt": 2000, "updatedAt": 2000, "note": "", "sets": [{ "id": "s1", "exerciseId": "squat", "weight": 20.5, "reps": 10, "done": true, "kind": "warmup" }] }]
+      },
+      "conflict": true
+    }
+  ],
+
+  "stateV1": {
+    "about": "What the first version of each client wrote. Both must load without losing anything.",
+    "web": {
+      "version": 1,
+      "routines": [{ "id": "upper-a", "name": "Superior A", "note": "Exemplo", "updatedAt": 1, "archived": false, "exercises": [{ "exerciseId": "bench-press", "sets": 3, "reps": 10, "restSeconds": 90 }] }],
+      "workouts": [{ "id": "w1", "routineId": "upper-a", "title": "Superior A", "startedAt": 1000, "endedAt": 5000, "updatedAt": 5000, "note": "", "sets": [{ "id": "s1", "exerciseId": "bench-press", "weight": 20.5, "reps": 10, "done": true }] }],
+      "active": {
+        "id": "a1", "routineId": "upper-a", "title": "Superior A", "startedAt": 9000,
+        "exercises": [{ "exerciseId": "bench-press", "sets": 2, "reps": 10, "restSeconds": 90 }],
+        "sets": [
+          { "id": "s2", "exerciseId": "bench-press", "weight": "22,5", "reps": "10", "done": true },
+          { "id": "s3", "exerciseId": "bench-press", "weight": "22,", "reps": "", "done": false }
+        ],
+        "restUntil": 99000, "note": "Ombro ok"
+      },
+      "lastSyncedAt": 6000
+    },
+    "android": {
+      "version": 1,
+      "routines": [{ "id": "r1", "name": "Pernas", "note": "", "updatedAt": 20, "archived": true, "exercises": [{ "exerciseId": "squat", "sets": 5, "reps": 5, "restSeconds": 180 }] }],
+      "workouts": [{ "id": "w2", "routineId": null, "title": "Treino livre", "startedAt": 1000, "endedAt": 5000, "updatedAt": 5000, "note": "Leve", "sets": [{ "id": "s1", "exerciseId": "squat", "weight": 0, "reps": 12, "done": true }] }],
+      "active": null,
+      "lastSyncedAt": null
+    }
+  }
+}

@@ -1,36 +1,42 @@
-# Onepunch — Linux API and web companion
+# Onepunch server and web app
 
-This bundle contains a personal, single-user sync API and the compiled web app.
-It runs on Linux amd64. It has no account authentication and binds loopback by
-default. Keep it local; public hosting is outside this release's scope.
+For Linux on amd64. Check the download first, in the folder with all files of the
+release:
 
-From the extracted `onepunch-linux-amd64` directory:
+```sh
+sha256sum -c SHA256SUMS.txt
+```
+
+Start it from the extracted `onepunch-linux-amd64` folder:
 
 ```sh
 cd server
-./onepunch-api
+./onepunch-api -data ~/onepunch/state.json
 ```
 
-Open http://127.0.0.1:8097. The default relative paths load the catalog from
-`../shared/catalog.json`, the web app from `../web/dist`, and save sync records
-in `data/state.json` beneath the current directory. Keep this data directory
-outside any directory you replace when upgrading. An explicit persistent path:
+Open <http://127.0.0.1:8097>. Without `-data`, records go to `server/data/state.json`,
+which you would lose when you replace this folder.
 
-```sh
-./onepunch-api -data /your/persistent/directory/state.json
-```
+| Option | Meaning |
+| --- | --- |
+| `-data` | The data file |
+| `-addr` | Where to listen. `0.0.0.0:8097` lets your phone reach it |
+| `-host` | A public host name to answer to. Can be repeated |
 
-Only one API process may own a state file. Stop the process before copying that
-file for backup or replacing the binary. Preserve the old bundle and data copy
-until the new bundle has been checked. Never run QA against personal data.
+**There are no accounts.** Whoever reaches the server can read and add workouts. Keep it
+on a network you trust.
 
-The browser stores its own workspace in localStorage. After the first successful
-online load the production app shell supports offline reload; clearing browser
-storage removes those local records. Sync exchanges routines and finished
-workouts only. Active workouts remain on the originating client. Native Android
-JSON backup also includes active inputs and routine drafts; a server snapshot
-does not substitute for that backup.
+## Updating
 
-Before use, verify the downloaded release files with `sha256sum -c SHA256SUMS.txt`
-from the directory containing all listed release files. Check the release notes
-for the source commit, signing identity, device QA and upgrade limitations.
+1. Stop the server.
+2. Copy your data file somewhere safe.
+3. Replace this folder and start the new version with the same `-data`.
+
+Update the server before the apps. The first time version 2 changes a version 1 file, it
+keeps the original next to it as `state.json.v1`.
+
+## What it stores
+
+Routines, your own exercises and finished workouts. The workout in progress and routine
+drafts stay on the device where they are, so a copy of this file does not replace a
+backup made in the app.
