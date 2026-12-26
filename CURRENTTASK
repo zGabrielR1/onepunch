@@ -1,24 +1,23 @@
 # Current task
 
 Everything was redone as version 2.0.0-beta.1: shared data, web app, server, Android app,
-scripts and docs. The work is on the local branch rework/onepunch-2 and is checked on the
-computer. Results are in PROGRESS.md.
+scripts and docs. It is checked on the computer and on GitHub. Results are in PROGRESS.md.
 
-On 2026-12-26 the owner asked to commit and publish everything.
+Committed, pushed to main and published as the prerelease v2.0.0-beta.1 on 2026-12-26.
+Nothing is installed on a phone.
 
 ## Next, in this order
 
-1. Push rework/onepunch-2, run "Signed release candidate" with publishing on, check the
-   downloaded files, then fast-forward main.
-2. Try the published APK on a real phone with docs/DEVICE_QA.md. The owner's test phone, a
+1. Try the published APK on a real phone with docs/DEVICE_QA.md. The owner's test phone, a
    Samsung SM-A315G with Android 12, had the signed 1.0.0-rc.3 on 2026-11-08, so the update
    from version 1 can be tried there. Export a backup from the old app first.
+2. A stable release needs that device report and a final version number.
 
 ## Waiting for the owner
 
 - Where the second copy of the signing key is. build/signing-recovery/ is not in this
-  checkout, and GitHub cannot give the key back. Without it nobody can update an
-  installed app.
+  checkout, and GitHub cannot give the key back. GitHub can still sign with it, but
+  if the secrets are lost, nobody can update an installed app.
 
 ## Keep in mind
 

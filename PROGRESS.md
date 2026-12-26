@@ -9,6 +9,17 @@ plates have colour, and building the tools in WSL so that checks run on this com
 The base was `07d51d7`. What changed for the user is in the
 [release notes](docs/releases/v2.0.0-beta.1.md), in Portuguese.
 
+### Published
+
+The owner asked to commit and publish everything. "Signed release candidate"
+[run 51980686385](https://github.com/zGabrielR1/onepunch/actions/runs/51980686385) passed
+on its first try and published
+[v2.0.0-beta.1](https://github.com/zGabrielR1/onepunch/releases/tag/v2.0.0-beta.1) from
+`d507be4`: 128 Android tests, 22 Go race tests, 38 browser checks. The downloaded files
+match `SHA256SUMS.txt`, and the APK carries the owner's release certificate, so it can
+update a signed 1.0 candidate. APK SHA-256:
+`813515b5a7fbe064d48bf063ba4392022fcd9cc898ccae0245d0732c0fadb35a`.
+
 ### Checked on this computer
 
 `check.sh` with all four parts, each inside 3 GiB of memory and no swap:
@@ -44,8 +55,8 @@ screen tests also passed 18 of 18 with every disk write slowed by 0.3 s.
   [docs/DEVICE_QA.md](docs/DEVICE_QA.md).
 - **The emulator.** `scripts/check_android_ui.py` was rewritten for the new screens and
   has not run against them.
-- **GitHub.** The candidate and prerelease workflows changed. They were parsed and every
-  step passes a syntax check, but they have not run.
+- **GitHub.** The "Hosted prerelease" and "Promote checked stable release" workflows have
+  not run since the rework.
 - **Safari and Firefox.** Only Chromium was used.
 
 ### Found on the way

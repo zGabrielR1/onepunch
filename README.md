@@ -7,8 +7,9 @@ provisional. It has three parts, and the first two work without the third:
 - **Web app**: React, works offline once it has been opened.
 - **Sync server**: Go, optional, for one person on a private network.
 
-The current version is 2.0.0-beta.1, a complete rework. It has not been published or
-used on a real phone yet. The [release notes](docs/releases/v2.0.0-beta.1.md) say
+The current version is 2.0.0-beta.1, a complete rework. It is
+[published as a prerelease](https://github.com/zGabrielR1/onepunch/releases/tag/v2.0.0-beta.1)
+and has not been used on a real phone yet. The [release notes](docs/releases/v2.0.0-beta.1.md) say
 what changed, in Portuguese.
 
 ## What it does
